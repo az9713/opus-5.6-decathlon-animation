@@ -6,19 +6,19 @@ Blender, Python and measured human motion. No AI video model, no paid service, r
 
 ## Watch it
 
-[![Play the film](docs/poster_play.jpg)](https://az9713.github.io/opus-5.6-decathlon-animation/#play)
+[![Play the film](docs/poster_play.jpg)](https://az9713.github.io/opus-5.6-decathlon-animation/docs/#play)
 
-**Click the picture.** The film opens on its [page](https://az9713.github.io/opus-5.6-decathlon-animation/) and plays there, with buttons to jump to each event. If your browser blocks automatic playback, press the play button once. Sound on.
+**Click the picture.** The film opens on its [page](https://az9713.github.io/opus-5.6-decathlon-animation/docs/) and plays there, with buttons to jump to each event. If your browser blocks automatic playback, press the play button once. Sound on.
 
 The file itself: [`docs/film.mp4`](docs/film.mp4) (1280 x 536, 24 pictures per second, 2 min 32 s, 24.5 MB).
 
 ## Read how it was made
 
-- **[The development journey](https://az9713.github.io/opus-5.6-decathlon-animation/journey.html)** ([Markdown](DEVELOPMENT-JOURNEY.md)): every decision with the options that lost, every failure with its fix, and why the anatomy would not converge until it was measured.
+- **[The development journey](https://az9713.github.io/opus-5.6-decathlon-animation/docs/journey.html)** ([Markdown](DEVELOPMENT-JOURNEY.md)): every decision with the options that lost, every failure with its fix, and why the anatomy would not converge until it was measured.
 - **The method it started from**, CyberJungle's previz workflow:
-  - [Box video to film, step by step](https://az9713.github.io/opus-5.6-decathlon-animation/windmill/)
-  - [Three prompts behind the windmill film](https://az9713.github.io/opus-5.6-decathlon-animation/three-prompts.html)
-  - [Prompts matched to the video](https://az9713.github.io/opus-5.6-decathlon-animation/prompts-matched.html)
+  - [Box video to film, step by step](https://az9713.github.io/opus-5.6-decathlon-animation/docs/windmill/)
+  - [Three prompts behind the windmill film](https://az9713.github.io/opus-5.6-decathlon-animation/docs/three-prompts.html)
+  - [Prompts matched to the video](https://az9713.github.io/opus-5.6-decathlon-animation/docs/prompts-matched.html)
 
 ![The 100 metres, from the first C++ renderer to the finished film](docs/img/look_100m.jpg)
 
