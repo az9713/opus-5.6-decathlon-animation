@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Decathlon, the second film: development journey</title>
+<meta name="description" content="Two decathlon films by the same model, Opus 5.6. The first needed about forty hours of anatomy corrections from its user. The second needed none. Why, and what that hid.">
+<style>:root{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--text2:#cbd5e1;--muted:#94a3b8;--a1:#fb923c;--a2:#2dd4bf;--line:#334155}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text2);font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{overflow-wrap:anywhere;max-width:860px;margin:0 auto;padding:24px 16px 80px}
+h1,h2,h3{color:var(--text);line-height:1.25}h1{font-size:1.9rem}h2{margin-top:2.8rem;padding-top:1rem;border-top:1px solid var(--line)}h3{margin-top:2rem}a{color:var(--a2)}b{color:var(--text)}
+blockquote{margin:1.2em 0;padding:.4em 1em;border-left:4px solid var(--a1);background:var(--card);border-radius:0 8px 8px 0}figure{margin:1.6em 0}img,video{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}video{aspect-ratio:1280/536;background:#000}figcaption{color:var(--muted);font-size:.9rem;margin-top:.4em}
+.t{overflow-x:auto;margin:1.2em 0}table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{overflow-wrap:break-word;min-width:7em;border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--card);color:var(--text)}
+code{background:var(--card);padding:.1em .35em;border-radius:4px;font-size:.88em}.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px;margin:1.4em 0}.rule{border-left:4px solid var(--a2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}.jump button{font:inherit;font-size:.92rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.jump button:hover{border-color:var(--a2)}li{margin:.3em 0}
+</style></head><body><main>
+<p><a href="../index.html">The first film</a> · <a href="../journey.html">The first film's journey</a></p>
+<h1>Decathlon, the second film: why nobody had to correct the anatomy this time</h1>
+<p>Opus 5.6 made two decathlon films. In the first, <a href="../index.html">The Last Chance</a>, about forty hours went into anatomy, because the user kept finding wrong hands, arms and legs. In the second, shown here, the user gave one request and no anatomy corrections at all. Same model, same free tools, same ten events.</p>
+<figure><video id="v" controls preload="metadata" poster="poster.jpg" playsinline><source src="decathlon.mp4" type="video/mp4">Your browser cannot play this video. <a href="decathlon.mp4">Download it</a>.</video>
+<ul class="jump" id="jump" aria-label="Jump to an event"></ul>
+<figcaption>The second film: 1 min 19 s, all ten events, with sound. Compressed to 1280 x 536 and 17 MB; the original is 1920 x 804 and 111 MB.</figcaption></figure>
+<div class="box"><p><b>The short answer.</b> The model did not get better at anatomy. The method changed. The first film invented most of its movement and used the user's eyes as its main check. The second started from recordings of real athletes, used a jointed body from the start, and ran an automatic check that caught many faults before the user saw a picture.</p>
+<p><b>The catch.</b> "No corrections needed" is not the same as "correct". A test run after delivery found arms passing through bodies in 28 of the 29 movements. <a href="#catch">Section 5</a> shows them.</p></div>
+<p><b>Date:</b> December 2026. <b>From request to finished film:</b> 5 h 48 min, against 59 h 16 min for the first film. <b>Money spent:</b> $0.<br><b>The whole brief:</b></p>
+<blockquote><p>"Watch @the_last_chance_small.mp4<br>the goal is to produce a realistic decathlon animation.<br>the basic laws of physics and anatomy must be obeyed"</p></blockquote>
+<p>Until delivery the user wrote four more messages. Three asked about progress and one asked for a preview.</p>
+<p><small>How this was written: from the transcript of the second session and its code, and from the published <a href="../journey.html">journey</a> and code of the first. Facts about the first film come from those files, not from a new test of that film. Names, devices and folders have been left out.</small></p>
+
+<h2 id="same">1. The two films side by side</h2>
+<figure><img src="img/side_by_side.jpg" width="1600" height="1005" alt="Left, the first film at night. Right, the second film in daylight. 100 metres, hurdles and pole vault."><figcaption>Left: the first film. Right: the second. From the top: 100 metres, 110 metres hurdles, pole vault.</figcaption></figure>
+<p>Both use Blender, MakeHuman bodies and the AthleticsPose recordings. They differ in what they were asked for and in what came first.</p>
+<div class="t"><table><tr><th></th><th>The Last Chance (first)</th><th>Decathlon (second)</th></tr>
+<tr><td>Asked for</td><td>A story: the athlete before, during and after each event, with emotions</td><td>Realism, with physics and anatomy as rules</td></tr>
+<tr><td>Movement at the start</td><td>Invented by code for about two days</td><td>Real recordings; download started 15 minutes after the request</td></tr>
+<tr><td>Movement at the end</td><td>Throws, hurdle clearance and arm swings fitted to recordings, the rest invented</td><td>Whole-body recordings in seven events; long jump, high jump and pole vault invented</td></tr>
+<tr><td>First body</td><td>163 bones merged into 16 stiff parts; rebuilt late with 30</td><td>17 control parts that drive the MakeHuman skeleton, including spine, collarbones and forearm twist</td></tr>
+<tr><td>Main check</td><td>The user's eyes and AI judges, then measurements</td><td>Measurements from the second hour, plus contact sheets</td></tr>
+<tr><td>Poses</td><td>Also kneeling, falling, hands on the head, a handshake, close-ups</td><td>The sport only, mostly in wide views</td></tr>
+<tr><td>Renderer</td><td>Cycles on a processor, 14 to 33 s a picture, no motion blur</td><td>EEVEE on a small graphics card, about 1.7 s a picture, motion blur</td></tr>
+<tr><td>Look</td><td>Night, floodlights, film grain</td><td>Day, low sun, captions with measured numbers</td></tr></table></div>
+<p>Nobody asked for the daylight. The second session had seen the night film, chose daylight, and recorded no reason. The bright crowd competes with the athletes, who stand out more in the first film.</p>
+
+<h2 id="why">2. Why the first film needed so much steering</h2>
+<p>Take the user's corrections one at a time and ask what the second film did at the same point.</p>
+<div class="t"><table><tr><th>What the user said</th><th>What was wrong in the first film</th><th>Why it did not come back</th></tr>
+<tr><td>"the hands are flipped"</td><td>One wrong sign bent every finger backwards</td><td>The code finds the palm side from the shape of the hand itself</td></tr>
+<tr><td>"fingers are always in a claw-like stance"</td><td>Every finger joint had the same bend</td><td>Each joint has its own range; a relaxed hand closes by 25 percent</td></tr>
+<tr><td>"the short put action sequence is not matching reality"</td><td>Invented movement: he turned the wrong way and his legs never straightened</td><td>It is a recording of a real shot putter</td></tr>
+<tr><td>"The arms don't look right" (hands on the head)</td><td>No collarbone or shoulder blade</td><td>The collarbones move. The film also never puts hands on a head, so this was avoided more than solved</td></tr>
+<tr><td>"Why are we not converging in the anatomy issues."</td><td>Body too simple, pictures repaired one by one, check too narrow</td><td>The check was written before most events were built</td></tr></table></div>
+<p>The causes, in order of weight. The order is a judgement, not a measurement.</p>
+<h3>Real movement came first</h3>
+<p>A person who runs, throws or clears a hurdle in front of 3D cameras has knees that bend the right way. Twenty-six of the 29 movements in the second film start from such a recording. The code then fits it to the athlete's size and corrects feet, flight and hands. The first film started from key poses written by a language model, and each pose was a new chance to be wrong.</p>
+<p>The first journey ended with the lesson "Get measured motion on day one." The second session had not read that sentence. It read the <i>credits</i> of the first film, which name AthleticsPose, and searched for it 12 minutes after the request.</p>
+<h3>The body had its joints from the start</h3>
+<p>Sixteen stiff parts can run, but they cannot lift an arm properly. Every new pose exposed the next missing joint, so the corrections could not end until the body was rebuilt. In fairness, the first film's rebuilt body, with separate shoulder blades, is more detailed than the second film's.</p>
+<h3>Numbers looked before people did</h3>
+<p>The second film had plenty of anatomy faults. They were caught by <code>check.py</code>, a script of 33 lines, and not by the user:</p>
+<ul><li>The long jump failed six check runs. One of them read <code>FAIL spin,slide,joint … spin drift 42% … foot slide 62 mm</code>.</li>
+<li>The high jumper's knee folded backwards after landing: <code>FAIL joint … knee max 173 … back-bend 90</code>.</li>
+<li>The hurdlers changed their spin in mid-air by 67 to 88 percent, which nothing in the air can do.</li>
+<li>The shot putter's knee bent backwards by up to 66 degrees, and the shot putter and the discus thrower slid on a planted foot (17 and 22 mm).</li></ul>
+<h3>The task was easier</h3>
+<p>The first film shows a man kneeling in the rain, collapsing, holding his head and shaking a hand, often in close-up. Those are the poses that broke it. The second shows ten techniques from a distance, with motion blur. Some of its good impression is camera work.</p>
+<h3>It stood on the first film</h3>
+<p>The second session had dense picture sheets of every event in the finished first film. It knew the data source, the human model and an acceptable result before it wrote a line. Without the user's forty hours, that reference would not have existed.</p>
+<div class="box rule"><p><b>Rule:</b> steering is what a project pays when it has no measurements and no recordings.</p></div>
+
+<h2 id="how">3. How the second film was built</h2>
+<p>Times are counted from the request.</p>
+<div class="t"><table><tr><th>Time</th><th>Step</th></tr>
+<tr><td>0:00</td><td>Watch the first film as picture sheets. Its scene files were not on the machine, so this was a new build.</td></tr>
+<tr><td>0:15</td><td>Start the AthleticsPose download (623 MB). Then the MakeHuman asset pack.</td></tr>
+<tr><td>0:39</td><td>Five athletes built.</td></tr>
+<tr><td>1:00</td><td>First four recordings on the new bodies. They looked like real athletes at once.</td></tr>
+<tr><td>1:06</td><td>Event builder and <code>check.py</code>.</td></tr>
+<tr><td>1:47 to 2:09</td><td>All recorded events, then high jump and pole vault; all 29 movements pass.</td></tr>
+<tr><td>2:43</td><td>First full render starts.</td></tr>
+<tr><td>4:21</td><td>A new fault found: knees that snap straight. Fix, rebuild, throw the render away.</td></tr>
+<tr><td>4:51</td><td>Second full render: 1,929 pictures in about 55 minutes.</td></tr>
+<tr><td>5:48</td><td>Film joined, 29 of 29 pass.</td></tr></table></div>
+<p>A recording goes through four steps: markers to joints, joints to this athlete's size, a solver that makes the body fall at 9.81 m/s² in the air and keeps planted feet still, and a step that keeps spin constant in flight.</p>
+<p>The three jumps had no recordings. Their joint angles were written by hand, and the flight was solved from Newton's laws. The vault pole is computed as a bending rod that pushes on the top hand.</p>
+<p>Everything was done by one session: about 190 shell commands, 125 file and picture views, no subagents. A stronger advisor model was consulted, and one of its findings changed the vault (next section).</p>
+
+<h2 id="wrong">4. What went wrong before delivery</h2>
+<ol><li><b>Knees snapped straight in one frame.</b> At push-off a knee changed its speed by up to about 15 m/s from one frame to the next. The check had passed all 29 movements, because it did not look at speed. After a new "snap" test, 25 of 29 failed. The first render, 1,929 pictures, was scrap.</li>
+<li><b>The vault pole stretched by 3 percent</b> and bent a second time. The repair hid a new fault: the vaulter lost about 1.5 m/s in two frames at release, like an invisible brake. The advisor model pointed at it. A new fit removed it.</li>
+<li><b>The recorded sprinters did not touch the ground at the start.</b> Their hands were 0.2 to 0.3 m up. The hips were lowered and the trunk leaned forward by code.</li>
+<li><b>Some recordings run at 30 frames a second, not 60.</b> Read at the wrong rate, athletes fell at about 4 g. The physics check exposed it.</li>
+<li><b>The thrower was bigger than his circle.</b> The discus footwork is scaled by 0.80, the same factor the first film arrived at.</li>
+<li><b>Small errors with exact names:</b> <code>ValueError: Non-positive determinant (left-handed or null coordinate frame) in rotation matrix 9</code> (toes had no rotation yet); <code>ValueError: f(a) and f(b) must have different signs</code> (a search for the landing angle started from a bad range); <code>NameError: name 'smooth' is not defined</code> (in the snap repair itself).</li></ol>
+
+<h2 id="catch">5. The catch: what "no corrections" was hiding</h2>
+<p>After delivery the user asked why the anatomy had been right the first time. Answering honestly needed a test that <code>check.py</code> did not have: does the skin of one body part pass through another? The first film's journey says that this very gap was found there too, by reviewers.</p>
+<p>The test looked at every movement at 24 pictures a second, including moments that the film does not show. As a control, a hand was first planted inside the trunk; the test found it in all 15 movements where that result was recorded.</p>
+<div class="t"><table><tr><th>Overlap deeper than</th><th>Movements, of 29</th></tr><tr><td>12 mm (about what the first film was corrected to)</td><td>28</td></tr><tr><td>30 mm</td><td>22</td></tr><tr><td>50 mm</td><td>14</td></tr></table></div>
+<figure><img src="img/faults.jpg" loading="lazy" width="1720" height="1210" alt="Three faults: a discus thrower's forearm through the trunk, a vaulter's forearm through the head, a runner's wrist in the waist"><figcaption>Top: the film. Bottom: the same moment with every body part in its own colour (left forearm red, right forearm blue).</figcaption></figure>
+<p>The discus fault is plain once you know where to look: at <button class="s" data-t="45.3">45.7 s</button> the right arm ends at the shoulder and comes out of the ribs. The delivery report had said "All 29 movements pass" and "no body fault" had been noted on the picture sheets.</p>
+<p>So which film is more correct? Neither wins on everything.</p>
+<ul><li><b>The second is stronger on whole-body movement</b>, because most of it is real: stride, timing, push-off, throwing sequence. It reached that without help.</li>
+<li><b>The first is stronger on contact between body parts.</b> Its journey reports overlaps corrected to about 12 mm, after blind reviews and 47 faults planted on purpose. The second had no such review.</li></ul>
+<div class="box rule"><p><b>Rule:</b> "it passes" means "it passes what I thought of testing". The user's eyes had been testing the rest.</p></div>
+
+<h2 id="limits">6. Verified, and not verified</h2>
+<p><b>Measured on all 29 movements:</b> gravity in flight within 0.16 m/s² of 9.81; planted feet slide 14 mm at most; no knee bends backwards; spin in flight drifts 9 percent at most; no joint changes its speed by more than 8 m/s from one frame to the next, except the javelin wrist, which is exempt.</p>
+<p><b>Known limits:</b></p>
+<ul><li>The arm overlaps in section 5 are <b>not fixed</b> in the film on this page.</li>
+<li>The vaulter gains about 1.8 m of height from muscle work. That is probably more than a real athlete can add.</li>
+<li>Recorded releases are played faster to reach decathlon distances: shot 1.7 times, discus 1.35, javelin 1.6. Hurdle flight is slowed to 0.88.</li>
+<li>The discus flies without air drag or lift. The javelin has a constant lift.</li>
+<li>Faces do not move, clothes are not simulated and spectators are simple figures.</li>
+<li>The sound is computed. Its level was measured, but the model cannot listen to it.</li>
+<li>No independent reviewer has judged this film, and no movement was compared with photos of elite athletes.</li></ul>
+
+<h2 id="next">7. How to need less steering</h2>
+<p>Four lines for the first prompt of a project like this. The second film followed the first two, and half of the third.</p>
+<ol><li>Use recorded human motion wherever it exists, and list every movement you invent.</li>
+<li>Use a complete human skeleton. Do not merge its bones.</li>
+<li>Before animating, write checks for joint limits, foot slide, gravity, sudden jumps <i>and body parts that pass through each other</i>. Plant a fault to prove that each check can see.</li>
+<li>Show close views of hands, shoulders and feet for every event before the final render.</li></ol>
+<p><b>Where things stand.</b> The film is published as delivered, with its faults named. The next step is the overlap test inside <code>check.py</code>, then the arms and the discus shoulder, then a new render of about 55 minutes. The code of the second film is not in this repository yet.</p>
+
+<h2 id="credits">Credits and licence</h2>
+<p>Running, hurdling and throwing motion: AthleticsPose by T. Suzuki, R. Tanaka, C. Yeung and K. Fujii (2025), <a href="https://github.com/SZucchini/AthleticsPose">github.com/SZucchini/AthleticsPose</a>, <a href="https://arxiv.org/abs/2507.12905">arXiv 2507.12905</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Changes: fitted to other bodies, retimed, smoothed and corrected by a physics solver. Human models: MakeHuman (CC0). The film is shared under the same licence, for non-commercial use. All faces are invented.</p>
+</main><script>
+const v=document.getElementById('v'),go=t=>{v.currentTime=t;v.play().catch(()=>{});v.scrollIntoView({block:'center'})};
+for(const [n,t] of [['100 m',4.6],['Long jump',12.1],['Shot put',20.1],['High jump',25.2],['400 m',33.7],['Hurdles',37.1],['Discus',43.6],['Pole vault',48.9],['Javelin',59.5],['1500 m',65.3]]){const l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>go(t);l.append(b);document.getElementById('jump').append(l)}
+for(const b of document.querySelectorAll('.s')){b.style.cssText='font:inherit;color:var(--a2);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer';b.onclick=()=>go(+b.dataset.t)}
+</script></body></html>

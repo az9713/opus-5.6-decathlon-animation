@@ -12,6 +12,12 @@ Blender, Python and measured human motion. No AI video model, no paid service, r
 
 The file itself: [`docs/film.mp4`](docs/film.mp4) (1280 x 536, 24 pictures per second, 2 min 32 s, 24.5 MB).
 
+## The second film
+
+[![Play the second film](docs/decathlon/poster.jpg)](https://az9713.github.io/opus-5.6-decathlon-animation/docs/decathlon/development-journey.html)
+
+Opus 5.6 made a second decathlon film from one short request, with no anatomy corrections from the user. **[Watch it and read why the two are so different](https://az9713.github.io/opus-5.6-decathlon-animation/docs/decathlon/development-journey.html)**, including the faults that nobody had pointed at. The file: [`docs/decathlon/decathlon.mp4`](docs/decathlon/decathlon.mp4) (1280 x 536, 1 min 19 s, 17 MB). Its code is not in this repository.
+
 ## Read how it was made
 
 - **[The development journey](https://az9713.github.io/opus-5.6-decathlon-animation/docs/journey.html)** ([Markdown](DEVELOPMENT-JOURNEY.md)): every decision with the options that lost, every failure with its fix, and why the anatomy would not converge until it was measured.
@@ -76,6 +82,6 @@ bash render_two.sh && bash finish.sh the_last_chance.mp4
 - **Human model:** [MakeHuman](https://github.com/makehumancommunity/makehuman) (CC0). Its data is not included here.
 - **Workflow and quoted prompts:** CyberJungle, from [his video](https://www.youtube.com/watch?v=I1s7ronhLZQ) and the files he shares with it. The words quoted from him remain his.
 
-The film and the motion data (`docs/film.mp4`, `code/mocap.npz`, `code/arms.json`) are adapted from AthleticsPose, so they are shared under **CC BY-NC-SA 4.0**: non-commercial use, keep the credit, same licence. No separate licence has been chosen for the code yet.
+The films and the motion data (`docs/film.mp4`, `docs/decathlon/decathlon.mp4`, `code/mocap.npz`, `code/arms.json`) are adapted from AthleticsPose, so they are shared under **CC BY-NC-SA 4.0**: non-commercial use, keep the credit, same licence. No separate licence has been chosen for the code yet.
 
 All faces are invented. This film is not connected with the Olympic Games.
