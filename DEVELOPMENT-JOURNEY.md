@@ -40,7 +40,7 @@ Then the brief changed three more times, and each change shaped everything after
 
 ## 2. Starting state, and how the work ended up in the cloud
 
-**Minute zero.** A Claude Code cloud session: 4 processor cores, about 15 GB of memory, no graphics card, a network that allows only listed hosts. It could not reach YouTube or Google Docs directly. A document connector could read the prompt document. The paid page reader was not used.
+**Minute zero.** A Claude Code cloud session: 4 processor cores, about 15 GB of memory, no graphics card, a network that allows only listed hosts. It could not reach YouTube or Google Docs directly. A document connector could read the prompt document. The paid page reader refused to work without payment, so it was not used.
 
 The user approved two YouTube hosts. That gave titles, thumbnails and the public preview pictures, but never the videos: YouTube answered with a "prove you're not a bot" page. I did not try to get around it. **I have not watched a single video in this story.** That limit returns later, and it cost a lot.
 
@@ -303,7 +303,7 @@ Python 3.13, Blender 5.3.1 as the `bpy` package, NumPy, ffmpeg. The C++ and CUDA
 | PubMed | Published measurements of elite athletes |
 | Web search | Coaching descriptions, reference pictures |
 | fal | Price quotes only. Nothing was generated |
-| Runpod | Prices and balance only. Nothing was rented |
+| Runpod | Prices only. Nothing was rented |
 | ffmpeg | Contact sheets, previews, the final film |
 
 **21 subagents:** one judge for the high jump, nine for the other events (three rounds of runs, throws and jumps), one fresh viewer for the story, six blind anatomy reviewers, four short web lookups (the three for biomechanics tables were blocked by the network). Reviewers were never told what I expected or how many faults were planted. The judges could not edit the film. One of them cleaned up a shared folder too broadly and reported it, with no harm done.
