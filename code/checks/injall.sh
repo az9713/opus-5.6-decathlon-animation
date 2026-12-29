@@ -1,0 +1,2 @@
+X=/tmp/decathlon_work; cd $X/work
+for a in "s08:142:elbowL s08:154:kneeR s08:166:footL s08:214:kneeL s08:226:handL s08:322:wristR" "s04:76:kneeL s04:94:elbowR s04:106:footL s04:112:kneeR s04:232:handL" "s07:106:elbowL s07:118:handL s07:148:kneeR s07:160:footL s07:190:wristL" "s02:76:kneeR s02:88:elbowL s02:142:handR s02:160:kneeL s02:172:footR"; do $X/bv/bin/python $X/nine/inj.py $a 2>&1 | grep -E "^W|Error"; done; echo INJDONE

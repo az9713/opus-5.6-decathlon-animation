@@ -1,0 +1,13 @@
+p='/tmp/decathlon/film.py'; s=open(p).read()
+def r(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+r("((1,-2.15,-.34,.55,n+.5),(0,1.45,-.06,.52,n+1)","((1,-2.17,-.36,.42,n+.5),(0,1.50,-.03,.50,n+1)")
+r("s.fl=[(at(h-1.60),at(h+1.39),flight(s.shape,at(h-1.60),at(h+1.39)))","s.fl=[(at(h-1.75),at(h+1.47),flight(s.shape,at(h-1.75),at(h+1.47)))")
+r("take-off 2.15 m before the hurdle, landing 1.45 m behind it","take-off 2.2 m before the hurdle, landing 1.45 m behind it")
+r("(-1.9,dict(P=(0,0,.975),pel=(12,0)","(-1.95,dict(P=(0,0,.985),pel=(12,0)"); r("(-1.6,dict(P=(0,0,1.0),pel=(17,0)","(-1.75,dict(P=(0,0,1.04),pel=(16,0)"); r("(-1.35,dict(P=(0,0,1.04),pel=(23,0)","(-1.45,dict(P=(0,0,1.08),pel=(22,0)")
+r("(1.45,dict(P=(0,0,1.0),pel=(15,0)","(1.45,dict(P=(0,0,1.07),pel=(15,0)")
+r("w=sm(dx,-2.3,-1.35)*(1-sm(dx,1.3,2.5))","w=sm(dx,-2.3,-1.65)*(1-sm(dx,1.3,2.5))")
+r("RA=staticmethod(track([(-1.6,","RA=staticmethod(track([(-1.75,"); r("RK=staticmethod(track([(-1.6,","RK=staticmethod(track([(-1.75,")
+r("*(1-sm(dx,.75,1.38))),(1,s.RA,sm(dx,-1.6,-.95)","*(1-sm(dx,.85,1.45))),(1,s.RA,sm(dx,-1.75,-1.05)")
+r("t0=a-.111 ","t0=a-.096 ")
+open(p,'w').write(s)

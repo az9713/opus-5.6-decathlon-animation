@@ -1,0 +1,442 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CyberJungle previz: prompts matched to the video</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1000px;margin:auto;padding:24px;color:#e3e9e6;background:#111615;color-scheme:dark}
+h1{font-size:1.8rem;line-height:1.2}h2{margin-top:3.5rem;border-top:2px solid #3f9c7c;padding-top:1rem}h3{margin-top:2rem}
+a{color:#7fd6b4}nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1.5rem 0}.li{margin:.3rem 0 .3rem 1rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1b2321;color:#e3e9e6;padding:14px 16px;border-radius:6px;font:13.5px/1.5 ui-monospace,Consolas,monospace}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:1rem 0}figure{margin:0;max-width:640px}img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#26302d;border-radius:6px;display:block}
+figcaption{font-size:.88rem;margin-top:.35rem}.tag{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap;vertical-align:middle}.pub{background:#1d4a3a;color:#bff0da}.rec{background:#54400f;color:#ffe2a6}.play{display:block;padding:14px 16px;border:1px solid #3f9c7c;border-radius:6px;background:#1b2321;font-weight:600;text-decoration:none}.play:hover{background:#1d4a3a}</style></head><body><h1>CyberJungle 3D previz: prompts matched to the video</h1>
+<p>Chapter times refer to the <a href="https://www.youtube.com/watch?v=I1s7ronhLZQ">YouTube video</a>. Every film needs up to four inputs: <b>A</b> scene message to Claude, <b>B</b> review notes, <b>C</b> reference-sheet prompts for an image model, <b>D</b> the Seedance 2.6 prompt.</p>
+<p class="li"><span class="tag pub">Published, word for word</span> is copied from CyberJungle's Google Doc or free skill file.</p>
+<p class="li"><span class="tag rec">My reconstruction</span> is written by me to fill a gap the author left. I checked them against 36 screenshots and the transcript. The screenshots are not on this page, because they belong to the video; each button opens the video at that second. I have seen stills only, never the moving video. Clothing or faces that no still shows are my inventions.</p>
+<p>Attach order in Seedance: person sheets, then place sheet, then block video. This order defines @Image1, @Image2 and so on.</p>
+<nav><a href="#f1">1. The Windmill</a><a href="#f2">2. The Last Kilometre</a><a href="#f3">3. The Car Wash</a><a href="#f4">4. The Night Aquarium</a><a href="#f5">5. Engine Twelve</a><a href="#f6">6. The Record Attempt, the domino shot</a><a href="#f7">7. The spiral ramp and the van</a></nav>
+<h2 id="f1">1. The Windmill (15 s, one take)</h2><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=96s" target="_blank" rel="noopener">Open the video at 1:36</a><figcaption><b>1:36</b> Block render, back from Claude after 17 min. Cyan boxes = sails, magenta = door, square hole = window.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=253s" target="_blank" rel="noopener">Open the video at 4:13</a><figcaption><b>4:13</b> Final film with the matching block frame inset: &quot;iron brake lever ... bolted to the balcony floor&quot;.</figcaption></figure></div>
+<h3>A. Scene message <span class="tag pub">Published, word for word</span></h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=76s" target="_blank" rel="noopener">Open the video at 1:16</a><figcaption><b>1:16</b> The scene message as typed.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=88s" target="_blank" rel="noopener">Open the video at 1:28</a><figcaption><b>1:28</b> Same message; event lines on seconds 4 and 12 highlighted.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=92s" target="_blank" rel="noopener">Open the video at 1:32</a><figcaption><b>1:32</b> Claude writes windmill.py, renders test frames, fixes two mistakes itself.</figcaption></figure></div>
+<pre>THE WINDMILL (adventure, 15 seconds, one continuous take with three camera moves)
+
+- Place: one tall old windmill on a bare green hill. Dark storm clouds. Strong wind. The four sails turn much too fast.
+- People: the Miller, in a brown work coat.
+- Blocks: the hill as a low grey wedge. The tower as a tall grey cylinder with one small open window and a balcony ring near the top. Four sails as long thin boxes, one full turn every four seconds. Stairs inside as grey boxes. The Miller as two boxes with an orange cap. The brake lever as one yellow box on the balcony.
+- Camera: flies low up the hill, passes between the turning sails, goes through the small window, rises up the stairs with the Miller, comes out onto the balcony and makes a half circle around the Miller.
+- Steps:
+  1. Second 0 to 3: the camera flies low and fast up the hill toward the windmill. The sails turn fast.
+  2. Second 3 to 6: the camera flies between the sails. At second 4 one sail passes in front of the camera. At second 5 one sail passes behind the camera.
+  3. Second 6 to 9: the camera goes in through the small open window. Inside, the Miller runs up the stairs. The camera rises beside the Miller.
+  4. Second 9 to 12: the Miller pushes a door open and steps onto the balcony. The camera follows outside. At second 10 and second 11 a sail passes very close to the Miller.
+  5. Second 12: the Miller pulls the brake lever down.
+  6. Second 12 to 15: the camera makes a half circle around the Miller. The sails slow down. At second 15 the sails stop. One sail stops one metre above the head of the Miller.
+Notes: the tower must be hollow enough inside for the camera and the Miller (cut-away wall facing the camera is allowed if a hollow cylinder is hard; the inside needs some light so the blocks read).</pre>
+<h3>B. Review notes</h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=232s" target="_blank" rel="noopener">Open the video at 3:52</a><figcaption><b>3:52</b> Test 1. Cast map said only &quot;a long iron brake lever&quot;: it became a loose pole.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=237s" target="_blank" rel="noopener">Open the video at 3:57</a><figcaption><b>3:57</b> The one-line fix: bolted to the floor, never carried.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=240s" target="_blank" rel="noopener">Open the video at 4:00</a><figcaption><b>4:00</b> Test 2. Pole gone, but a lantern appears on the lever.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=247s" target="_blank" rel="noopener">Open the video at 4:07</a><figcaption><b>4:07</b> The added sentence: &quot;a bare iron bar with a wooden grip, not a lamp&quot;.</figcaption></figure></div>
+<p>None on the blocks: Claude found and fixed two mistakes in its own test frames. The two fixes were made in the Seedance prompt, not in the blocks: the lever was bolted to the floor, then declared "not a lamp". Both are already in D.</p>
+<h3>C. Reference sheets <span class="tag rec">My reconstruction</span></h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=179s" target="_blank" rel="noopener">Open the video at 2:59</a><figcaption><b>2:59</b> The Miller sheet and windmill sheet, among the three inputs.</figcaption></figure></div>
+<p>@Image1, the Miller:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a miller, about 55, 1.78 m, weathered face, receding ginger hair, short ginger-grey beard, long worn dark brown work coat to the knee, dark trousers, brown leather boots.</pre>
+<p>@Image2, the windmill:</p>
+<pre>Location reference sheet, 16:9, photorealistic, cinematic wide lens, muted grade, no people, no text, no letters, no logos.
+One tall old stone windmill on a bare green hill, 14 m tower, four long wooden sails with torn canvas, a wooden balcony ring near the top, one small open window low in the wall. Dark storm clouds, cold daylight, wind-blown grass.</pre>
+<h3>D. Seedance prompt, final <span class="tag pub">Published, word for word</span></h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=184s" target="_blank" rel="noopener">Open the video at 3:04</a><figcaption><b>3:04</b> &quot;Now make the film with Seedance 2.6 at 1080p.&quot; Block video plus two sheets attached.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=192s" target="_blank" rel="noopener">Open the video at 3:12</a><figcaption><b>3:12</b> The call: omni_reference, block video as @Video1, sheets as @Image1 and @Image2.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=200s" target="_blank" rel="noopener">Open the video at 3:20</a><figcaption><b>3:20</b> CAST MAP, first lines.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=206s" target="_blank" rel="noopener">Open the video at 3:26</a><figcaption><b>3:26</b> CAST MAP, lever line (first version).</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=187s" target="_blank" rel="noopener">Open the video at 3:07</a><figcaption><b>3:07</b> SCALE to KEEP.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=224s" target="_blank" rel="noopener">Open the video at 3:44</a><figcaption><b>3:44</b> Cost of one Flash test: about 23 credits.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=267s" target="_blank" rel="noopener">Open the video at 4:27</a><figcaption><b>4:27</b> Full bill: 50 test + 240 final = 290 credits.</figcaption></figure></div>
+<pre>Generate a new cinematic film whose camera, framing and motion follow @Video1 exactly.
+@Video1 is a coarse blockout. It gives only camera movement, timing and where each subject is.
+Ignore its flat colours, grey surfaces and box shapes: nothing in the final shot is a box.
+
+CAST MAP
+- Block with the orange-topped head = THE MILLER, exactly as in @Image1. The red face of the block is the side THE MILLER faces. The black face is the back of THE MILLER.
+- Tall grey cylinder on the grey slope = the old stone windmill on a bare green hill, exactly as in @Image2.
+- Four long cyan boxes turning around the hub = the four wooden sails of the windmill with torn canvas. The sails turn much too fast in the storm.
+- Square hole low in the cylinder = a small open window in the stone wall.
+- Grey steps inside the cylinder = a narrow wooden staircase inside the windmill, lit by one oil lamp.
+- Magenta slab = a small wooden door that opens onto the balcony.
+- Grey ring with the thin rail near the top = the wooden balcony of the windmill.
+- Yellow box on the balcony = an iron brake lever that is bolted to the balcony floor and never leaves the floor. THE MILLER pulls the top of the brake lever down with both hands. THE MILLER never lifts or carries the brake lever. The brake lever is a bare iron bar with a wooden grip, not a lamp.
+- Light grey sky = dark storm clouds, strong wind, a few raindrops.
+
+SCALE: THE MILLER 1.78 m; windmill tower 14 m tall; each sail 9 m long; balcony 10 m above the ground; brake lever 1.4 m long.
+
+CAMERA: one continuous flying take: low fly-in, pass between the sails, through the window, rise, half circle, following @Video1.
+
+TIMELINE
+0.0-3.0 s: The camera flies low and fast up the green hill toward the windmill. The sails turn fast.
+3.0-6.0 s: The camera flies between the turning sails. At 4.0 s one sail sweeps past right in front of the lens.
+6.0-9.0 s: The camera flies in through the small open window. Inside, THE MILLER runs up the wooden staircase. The camera rises beside THE MILLER.
+9.0-12.0 s: THE MILLER pushes the wooden door open and steps out onto the balcony into the wind. At 10.0 s and at 11.0 s a sail sweeps past very close to THE MILLER. THE MILLER grabs the brake lever.
+12.0 s: THE MILLER pulls the brake lever down hard.
+12.0-15.0 s: The camera makes a half circle around THE MILLER. The sails slow down. At 15.0 s the sails stand still. One sail hangs just above the head of THE MILLER. THE MILLER breathes out.
+
+LOOK: photorealistic, shot on ARRI Alexa, wide lens, cold storm daylight, wind-blown grass, flour dust in the air inside, Arrival-style muted grade, fine film grain, natural motion blur.
+AUDIO: howling wind, heavy wooden sails whooshing past, creaking timber, running boots on wooden stairs, a loud iron clank at 12.0 s, then groaning wood slowing to silence. No music. No speech.
+KEEP: natural arms and hands, a real face, no visible blocks, no cuts, no camera moves beyond @Video1, the brake lever stays fixed to the balcony floor.</pre>
+<h2 id="f2">2. The Last Kilometre (15 s, one take)</h2><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=336s" target="_blank" rel="noopener">Open the video at 5:36</a><figcaption><b>5:36</b> Final film with the physics blocks inset. Matches timeline 6.0 to 8.5 s.</figcaption></figure></div>
+<h3>A1. Scene message, first version <span class="tag pub">Published, word for word</span></h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=279s" target="_blank" rel="noopener">Open the video at 4:39</a><figcaption><b>4:39</b> First scene message.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=283s" target="_blank" rel="noopener">Open the video at 4:43</a><figcaption><b>4:43</b> Same message: twelve two-box riders, one rider falls at second 6.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=293s" target="_blank" rel="noopener">Open the video at 4:53</a><figcaption><b>4:53</b> First-try blocks beside first-try film: the riders tip over like bricks.</figcaption></figure></div>
+<p>This version produced riders who fell like toy bricks.</p>
+<pre>THE LAST KILOMETRE (sport, 15 seconds, one continuous take, many moving parts)
+
+- Place: the last straight road of a bicycle race in a small town. Barriers on both sides, a crowd (not built), a finish banner.
+- People: Yellow Rider. Green Rider. Ten more riders.
+- Blocks: the road as a long grey box. A 90 degree corner at the start of the straight. Barriers as two long white boxes. A few grey boxes as houses behind the barriers. The finish banner as one red box over the road. Twelve riders as two boxes each, with a yellow cap, a green cap and ten white caps. Each bicycle as one thin blue box under the rider.
+- Camera: starts high above the last corner, dives to pedal height inside the group, rises and flies ahead of the group, then drops at the finish line and looks back.
+- Steps:
+  1. Second 0 to 3: the camera is high above the last corner and looks down. Twelve riders come around the corner in one long line.
+  2. Second 3 to 7: the camera dives to pedal height inside the group, between Yellow Rider and Green Rider.
+  3. Second 6: one rider on the left falls (tips over on the side and stops). Three riders steer around the fallen rider. Yellow Rider passes on the right.
+  4. Second 7 to 10: the camera rises above the group and flies forward, faster than the riders.
+  5. Second 10 to 13: the camera drops to the road at the finish line and looks back. Yellow Rider and Green Rider race side by side toward the camera, ahead of the others.
+  6. Second 13 to 15: Yellow Rider and Green Rider push the bicycles forward at the line. The camera ends at road height on the line. The two front ends cross the line at second 15.
+Notes: every rider needs an own path and speed (about 15 to 18 m/s), so the group reads as twelve separate movers. Riders face the direction of travel (red front face forward).</pre>
+<h3>B. Review note</h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=304s" target="_blank" rel="noopener">Open the video at 5:04</a><figcaption><b>5:04</b> The crash note as shown on screen.</figcaption></figure></div>
+<p>The doc and the video disagree. On screen at 5:04 the message reads:</p>
+<pre>bicycle race fall physics, bicycle and people and how they fall, that must be simulated much detailed and accurate</pre>
+<p>The doc and the narration give this tidied version:</p>
+<pre>Simulate the fall physics. Bicycles and people. Detailed and accurate.</pre>
+<h3>A2. Scene message matching the final film <span class="tag rec">My reconstruction</span></h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=322s" target="_blank" rel="noopener">Open the video at 5:22</a><figcaption><b>5:22</b> The rebuilt scene: jointed riders, framed bicycles, simulated crash. 27 min.</figcaption></figure></div>
+<p>The published message no longer matches the final Seedance prompt: the camera path and the crash both changed. This version is rebuilt from the final prompt and the skill's physics rules.</p>
+<pre>THE LAST KILOMETRE, VERSION 2 (sport, 15 seconds, one continuous take, physics crash)
+
+- Place: the last straight road of a bicycle race in a small old town. Low barriers on both sides, a finish arch.
+- People: Yellow Rider, Green Rider, ten more riders.
+- Blocks: the road as a grey surface 9 m wide. Barriers as low light grey walls. Houses as grey boxes. The finish arch as one red arch 5 m high, a white line on the road. Twelve jointed riders (pelvis, chest, head, two-part arms, two-part legs): one yellow helmet, one green helmet, ten white helmets. Twelve blue bicycles with a frame, handlebar and two turning wheels.
+- Camera: starts high behind the group, descends into the group at head height, passes the crash, leaves the group at the front, flies low beside the two leaders to the line.
+- Steps:
+  1. Second 0 to 4: the camera is high behind twelve riders and descends toward the riders.
+  2. Second 4 to 5.6: the camera travels at head height inside the group.
+  3. Second 5.6: on the left, the front wheel of one rider touches the rear wheel of the rider ahead.
+  4. Second 6: that rider goes down, rolls over the shoulder and slides.
+  5. Second 7: the rider directly behind hits the fallen bicycle and goes over the handlebar.
+  6. Second 7.5: a third rider brakes, clips the pile, falls on the right side and slides. Two riders swerve past and stay up.
+  7. Second 8.5 to 11: the camera leaves the crash behind and catches up with Yellow Rider and Green Rider.
+  8. Second 11 to 15: the camera flies low beside the two leaders, slightly ahead, side view. At second 15 both reach the line, Yellow Rider a hand&#x27;s width ahead.
+Notes: animate pedalling with two-bone maths. Simulate the three falls with Blender&#x27;s rigid body world: each body part is a rigid body, joints are constraints, road and bicycles are colliders. Bodies enter the simulation at riding speed, 15 to 18 m/s. Bake, then report in numbers who falls when, where each part comes to rest, and that nothing sinks through the road. Only then render.</pre>
+<h3>C. Reference sheets <span class="tag rec">My reconstruction</span></h3>
+<p>@Image1, Yellow Rider:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a male racing cyclist, about 28, 1.80 m, lean, sharp cheekbones, plain yellow jersey, black bib shorts, yellow helmet, white shoes. No sponsor marks.</pre>
+<p>@Image2, Green Rider:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a male racing cyclist, about 31, 1.80 m, broad shoulders, short dark beard, plain green jersey, black bib shorts, green helmet, black shoes. No sponsor marks.</pre>
+<h3>D. Seedance prompt, final <span class="tag pub">Published, word for word</span></h3>
+<pre>Generate a new cinematic film. Take the camera path, the framing, the timing and the position of every rider and bicycle from @Video1 exactly.
+@Video1 is a previz made of simple jointed figures on simple blue bicycles. It shows where everyone is and how the crash unfolds. It does not show how real bodies look.
+Replace every figure with a real human racing cyclist and every blue wire bicycle with a real carbon racing bicycle. Nothing in the final shot looks like a box, a toy, a mannequin or a doll. The riders have real muscles, real weight and real cloth; in the crash their bodies react like real people who try to protect themselves, with real momentum, skin and lycra scraping on asphalt, bicycles that bounce and scrape with spinning wheels.
+
+CAST MAP
+- Figure with the yellow helmet = YELLOW RIDER, exactly as in @Image1, on a black racing bicycle.
+- Figure with the green helmet = GREEN RIDER, exactly as in @Image2, on a white racing bicycle.
+- Ten figures with white helmets = ten more racing cyclists in plain jerseys of different colours (red, blue, orange, white, black, purple), each with a white helmet. Every rider pedals hard, bent low over the handlebar.
+- Long grey surface = the last straight road of a bicycle race in a small old town, dry asphalt.
+- Low light grey walls along the road = bare steel crowd barriers with nothing hanging on the barriers: no banners, no boards, no writing. Cheering spectators stand behind the barriers.
+- Grey boxes behind the barriers = old town houses with flags.
+- Red arch over the road = a plain red inflatable finish arch with no writing. White line on the road = the finish line.
+
+SCALE: each rider 1.80 m; each bicycle 1.7 m long; road 9 m wide; finish arch 5 m high.
+
+CAMERA: one continuous flying take following @Video1: high behind the group and descending, through the group past the crash, out the front, then low beside the two leaders to the finish line.
+
+TIMELINE
+0.0-4.0 s: The camera is high behind the group of twelve riders and descends toward the riders along the straight road. The red finish arch is far ahead.
+4.0-5.6 s: The camera travels at head height inside the group. Riders ride shoulder to shoulder at full speed.
+5.6 s: On the left side of the road the front wheel of one rider touches the rear wheel of the rider ahead.
+6.0 s: That rider crashes: the bicycle slides out to the side, the rider hits the asphalt with leg and forearm, rolls over the shoulder onto the back and slides, the bicycle flips up behind.
+7.0 s: The rider directly behind brakes, hits the fallen bicycle and flies over the handlebars, lands on hands and shoulder and slides forward.
+7.5 s: A third rider brakes with locked wheels, clips the pile, falls on the right side and slides. Two riders swerve around the crash, one along the left barrier and one on the right, and stay up.
+7.5-8.5 s: The camera passes close by the three fallen riders and the bicycles on the road and leaves the crash behind.
+8.5-11.0 s: The camera speeds up, comes out in front of the group and catches up with YELLOW RIDER and GREEN RIDER, who sprint far ahead of all others.
+11.0-15.0 s: The camera flies low beside the two leaders, slightly ahead, side view. YELLOW RIDER and GREEN RIDER sprint out of the saddle, bicycles rocking from side to side. At 15.0 s the two riders reach the white finish line under the red arch, YELLOW RIDER a hand&#x27;s width ahead.
+
+LOOK: photorealistic, shot on ARRI Alexa, wide lens, bright overcast afternoon, Arrival-style muted grade, fine film grain, natural motion blur on wheels, legs and road. Real-time speed, no slow motion.
+AUDIO: whirring chains and tyres, hard breathing, the roar of the crowd, a tyre buzz at 5.6 s, metal and carbon scraping on asphalt at 6.0 s, a second impact at 7.0 s, shouts, then cowbells and a roaring crowd at the finish. No music. No speech.
+KEEP: natural human anatomy, real faces, real bicycles with two wheels, exactly twelve riders, no logos, no text, no letters anywhere, no visible blocks or box shapes, no cuts, no camera moves beyond @Video1.</pre>
+<h2 id="f3">3. The Car Wash (15 s, one take)</h2><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=374s" target="_blank" rel="noopener">Open the video at 6:14</a><figcaption><b>6:14</b> Second 8: the Shape between two brushes, blocks beside film.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=378s" target="_blank" rel="noopener">Open the video at 6:18</a><figcaption><b>6:18</b> Second 12: the Shape in front of the car, seen through the windscreen.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=384s" target="_blank" rel="noopener">Open the video at 6:24</a><figcaption><b>6:24</b> The opening: camera in front of the car, lamp already red.</figcaption></figure></div>
+<h3>A. Scene message, second version <span class="tag pub">Published, word for word</span></h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=347s" target="_blank" rel="noopener">Open the video at 5:47</a><figcaption><b>5:47</b> The scene message.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=353s" target="_blank" rel="noopener">Open the video at 5:53</a><figcaption><b>5:53</b> Same message, second-8 event highlighted.</figcaption></figure></div>
+<pre>THE CAR WASH (horror, 15 seconds, one continuous take, the set moves)
+
+- Place: an automatic car wash tunnel at an empty petrol station at night. Wet floor, green and red lamps.
+- People: the Driver, a woman alone in a small car. The Shape, a tall thin figure.
+- Blocks: the tunnel as a long grey box, open at both ends. The car as one blue box with window openings, on a belt at one steady slow speed. Three pairs of brushes as tall cylinders that spin and move in toward the car and out again. A lamp as a small box that changes from green to red. The Driver as two boxes with an orange cap, inside the car. The Shape as two boxes with a black cap, taller and thinner than a normal character.
+- Camera: starts in front of the car at the entrance, moves backward into the tunnel, slides along the left side of the car between a brush and the door, makes a half circle around the back of the car, glides in through the rear window and pushes forward past the Driver to the windscreen.
+- Steps:
+  1. Second 0 to 3: the camera is in front of the car at the entrance. The car rolls onto the belt. At second 2 the lamp turns from green to red.
+  2. Second 3 to 6: the camera moves backward into the tunnel. The first pair of brushes closes on the car.
+  3. Second 6 to 10: the camera slides along the left side of the car, then makes a half circle around the back of the car.
+  4. Second 8: behind the car, the Shape stands between two brushes.
+  5. Second 9: a brush covers the Shape. The Shape is gone. Nothing for three seconds.
+  6. Second 10 to 12: the camera glides in through the rear window and moves forward past the Driver.
+  7. Second 12: the belt stops. All brushes stop spinning. The Shape stands right in front of the car, seen through the windscreen.
+  8. Second 12 to 15: the camera pushes slowly toward the windscreen. The Shape does not move.</pre>
+<h3>B. Review note <span class="tag rec">My reconstruction</span></h3>
+<p>The doc says the second version brings the figure back at second 12, but does not quote the note. Likely wording:</p>
+<pre>the figure must come back - at second 12 it stands right in front of the car, seen through the windscreen, when everything stops</pre>
+<h3>C. Reference sheets <span class="tag rec">My reconstruction</span></h3>
+<p>@Image1, the Driver:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a woman, about 30, 1.65 m, shoulder-length dark hair, tired eyes, grey wool coat over a dark jumper, jeans.</pre>
+<p>@Image2, the car wash:</p>
+<pre>Location reference sheet, 16:9, photorealistic, cinematic wide lens, muted grade, no people, no text, no letters, no logos.
+An automatic car wash tunnel at an empty petrol station at night, seen from the entrance. Wet concrete floor, conveyor belt slats, tall purple and blue foam-strip brushes, cold white strip lights, one red signal lamp, mist at the far exit.</pre>
+<p>The Shape has no sheet on purpose. The cast map alone describes the figure, which keeps the face in shadow.</p>
+<h3>D. Seedance prompt, final <span class="tag pub">Published, word for word</span></h3>
+<pre>Generate a new cinematic film whose camera, framing and motion follow @Video1 exactly.
+@Video1 is a coarse blockout. It gives only camera movement, timing and where each subject is.
+Ignore its flat colours, grey surfaces and box shapes: nothing in the final shot is a box.
+
+CAST MAP
+- Block with the orange-topped head inside the blue box = THE DRIVER, exactly as in @Image1, seated in the driver seat with a seat belt on, both hands on the steering wheel. The red face of the block is the side THE DRIVER faces.
+- Blue box with the open frame on top = a small blue hatchback car, wet with soap foam. The yellow boxes on the blue box = the headlights, switched on.
+- Grey tunnel = an automatic car wash tunnel at an empty petrol station at night, exactly as in @Image2. Wet concrete floor, white strip lights.
+- Tall purple cylinders with yellow stripes = tall spinning car wash brushes with long purple and blue foam strips. The brushes spin and close in on the car.
+- Small green box that turns red at 2.0 s = a signal lamp at the tunnel entrance that changes from green to red.
+- Grey slats on the floor = the moving conveyor belt that pulls the car slowly forward.
+- Tall thin block with the black-topped head = THE SHAPE: a very tall, very thin human figure in a long soaked black raincoat with the hood up. The face of THE SHAPE stays in shadow. THE SHAPE stands perfectly still and never walks. THE SHAPE is visible only from 8.0 s to 9.0 s and again from 12.0 s to the end.
+- Grey shapes outside the entrance = the dark petrol station forecourt in the rain. The bright opening at the far end = the tunnel exit with pale light and mist.
+
+SCALE: THE DRIVER 1.65 m; THE SHAPE 2.10 m; car 3.6 m long; tunnel 4 m wide, 3.2 m high; each brush 2.7 m tall.
+
+CAMERA: one continuous take: backward into the tunnel, slide along the left side of the car, turn behind the car, glide in through the rear window, slow push toward the windscreen, following @Video1.
+
+TIMELINE
+0.0-3.0 s: The camera is in front of the car at the tunnel entrance. The car rolls onto the conveyor belt. At 2.0 s the signal lamp turns from green to red.
+3.0-6.0 s: The camera moves backward into the tunnel. The first pair of spinning brushes closes on the car. Foam and water spray everywhere.
+6.0-8.0 s: The camera slides along the left side of the car, between a spinning brush and the driver door.
+8.0 s: THE SHAPE is suddenly there, standing still between two brushes beside the tunnel wall, lit for one second by the strip lights.
+9.0 s: THE SHAPE is gone. The place between the two brushes is empty. Foam strips sweep through the empty place.
+9.0-12.0 s: No figure anywhere. The camera turns behind the car and glides in through the rear window, past the right shoulder of THE DRIVER, looking forward through the windscreen. THE DRIVER looks left, then back over the right shoulder, then forward again. Two front brushes close in on both sides of the bonnet.
+12.0 s: The conveyor belt stops. All brushes stop spinning. Sudden silence. In the same instant THE SHAPE stands directly in front of the car, on the centre line, a hand&#x27;s width from the front bumper, between the two front brushes, facing the car and THE DRIVER.
+12.0-15.0 s: Seen from inside the car through the wet windscreen, THE SHAPE stays perfectly still in the centre of the frame, a dark silhouette against the pale tunnel exit, lit from below by the headlights. The bonnet hides the legs of THE SHAPE. The camera pushes slowly forward toward the windscreen until THE SHAPE fills most of the frame. Water runs down the glass.
+
+LOOK: photorealistic, shot on ARRI Alexa, wide lens, night, cold white strip lights, red glow from the signal lamp, wet reflections, soap foam running down glass, Arrival-style muted grade, fine film grain. Real-time speed, no slow motion.
+AUDIO: loud drumming of brushes on metal, water jets, the hum of the conveyor belt, muffled inside the car from 11.0 s; at 12.0 s every machine stops and only dripping water and the breathing of THE DRIVER remain. No music. No speech.
+KEEP: natural arms and hands, a real face, no visible blocks, no cuts, no camera moves beyond @Video1. THE SHAPE never appears between 9.0 s and 12.0 s.</pre>
+<h2 id="f4">4. The Night Aquarium (20 s, one set, four shots)</h2><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=57s" target="_blank" rel="noopener">Open the video at 0:57</a><figcaption><b>0:57</b> Blocks of the handover, shot 2. Green cap = Buyer, white cap = Seller, yellow box = case.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=460s" target="_blank" rel="noopener">Open the video at 7:40</a><figcaption><b>7:40</b> Aquarium chapter, the four cameras in the block set. Placed by timestamp.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=480s" target="_blank" rel="noopener">Open the video at 8:00</a><figcaption><b>8:00</b> Aquarium film. Placed by timestamp.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=486s" target="_blank" rel="noopener">Open the video at 8:06</a><figcaption><b>8:06</b> Aquarium film. Placed by timestamp.</figcaption></figure></div>
+<h3>A. Scene message, first version <span class="tag pub">Published, word for word</span></h3>
+<pre>THE NIGHT AQUARIUM (thriller, 20 seconds: ONE set, FOUR shots of exactly 5 seconds each, hard cuts between shots)
+
+The point of this scene: the set is built once, then four different cameras are placed in the same set. All four shots go into ONE video file, in order, 5.000 s each (frames 1-120, 121-240, 241-360, 361-480), total 20.000 s.
+
+- Place: a public aquarium at night, closed, almost dark. Blue light comes from the tanks.
+- People: the Buyer (green cap), the Seller (white cap, carries a small case), the Guard (black cap, carries a torch).
+- Blocks:
+  - Entrance hall: a grey box room with a wide staircase going down (grey boxes).
+  - Glass tunnel: a long corridor, 3 m wide, 3 m high, 20 m long, at the foot of the stairs. Walls and roof are thin light-blue boxes (the tunnel glass). They must not hide the people from the camera: leave the wall open on the camera side where needed.
+  - Round room at the far end of the tunnel: a round room, 14 m across. In the middle stands one tall jellyfish tank: a light-blue cylinder, 3 m across, 5 m high.
+  - The case: one yellow box, carried by the Seller, later carried by the Buyer.
+  - The torch: one orange box, carried by the Guard. The torch light: one thin long pale-yellow box (a beam) pointing forward from the torch.
+- Shots:
+  1. Shot 1 (second 0 to 5), crane down: the camera starts high in the entrance hall and looks down the staircase. The Buyer walks down the stairs. The camera moves down with the Buyer and ends at the mouth of the glass tunnel, looking into the tunnel. The Seller stands in the middle of the tunnel and waits.
+  2. Shot 2 (second 5 to 10), over the shoulder: the camera is behind the right shoulder of the Buyer, in the tunnel, and looks at the Seller. The camera pushes in slowly. At second 7 the Seller holds the case out and the Buyer takes the case. At second 9 the torch beam of the Guard swings into the tunnel from the stairs end (from behind the camera) and falls on the Seller. The Seller turns the head toward the light.
+  3. Shot 3 (second 10 to 15), backward tracking: the camera moves backward in front of the Buyer. The Buyer walks fast along the tunnel toward the camera with the case, and comes out into the round room. The Guard follows ten steps behind the Buyer with the torch. The Seller has left (not in this shot).
+  4. Shot 4 (second 15 to 20), top-down: the camera is high above the round room and looks straight down, with a slow turn of about 30 degrees. The Buyer goes around the tank on the left side. The Guard goes around the tank on the right side. At second 19 the Buyer leaves through a door on the far side. The Guard arrives at the door at second 20, too late.
+Notes: keep the people readable in every shot (the scene is &quot;dark&quot; only in the prompt; the block render stays light and flat as the rules say). Body face colours must show who faces where in the over-the-shoulder shot. Check each shot&#x27;s stills separately.</pre>
+<h3>B. Review note that turns version 1 into the final <span class="tag rec">My reconstruction</span></h3>
+<p>The doc only says that static shots felt slow and that shots 2 to 4 were rebuilt. This note carries the details found in the final prompt:</p>
+<pre>Static shots feel slow. Keep the set, the people and shot 1. Rebuild shots 2 to 4 as moving shots. Every shot starts already in motion and is still moving at the cut.
+- Shot 2 (second 5 to 10): start over the right shoulder of the Buyer and arc to a side view. Second 7: the case changes hands. Second 8: the torch beam sweeps in from the left. Second 9: the beam hits the Seller, the Seller steps back, the Buyer runs to the right and the camera travels with the Buyer.
+- Shot 3 (second 10 to 15): the camera races backward just ahead of the Buyer, who sprints toward the camera. Second 11: the Guard runs into the tunnel far behind. Second 15: the Buyer bursts into the round room. Make the tunnel 32 m long so the sprint has room.
+- Shot 4 (second 15 to 20): no top-down view. From just above head height, orbit fast around the tank in the same direction as the runners. The Guard closes the gap from four metres to one metre. End in the middle of the chase.</pre>
+<h3>C. Reference sheets <span class="tag rec">My reconstruction</span></h3>
+<p>@Image1, the Buyer:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a woman, about 35, 1.68 m, short black hair, long dark green coat, black trousers, flat boots.</pre>
+<p>@Image2, the Seller:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a man, about 45, 1.75 m, thin, receding hair, pale grey suit, open collar, nervous eyes.</pre>
+<p>@Image3, the Guard:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a man, about 50, 1.90 m, heavy build, shaved head, plain black security uniform without badges or text, black boots.</pre>
+<p>@Image4, the aquarium, two panels:</p>
+<pre>Location reference sheet, 16:9, photorealistic, cinematic wide lens, muted grade, no people, no text, no letters, no logos.
+Two panels side by side. LEFT PANEL: a walk-through glass tunnel in a closed public aquarium at night, 3 m wide, bright blue water and fish all around, dark ribs. RIGHT PANEL: a round hall with one tall cylindrical jellyfish tank in the middle, 5 m high, glowing pale blue, reflections on a stone floor.</pre>
+<h3>D. Seedance prompt, final <span class="tag pub">Published, word for word</span></h3>
+<pre>Generate a new cinematic film whose camera, framing, cuts and motion follow @Video1 exactly.
+@Video1 is a coarse blockout of four shots in one place, with three hard cuts at 5.0 s, 10.0 s and 15.0 s. It gives only camera movement, timing and where each subject is.
+Ignore its flat colours, grey surfaces, striped floors and box shapes: nothing in the final film is a box.
+
+CAST MAP
+- Block with the green-topped head = THE BUYER, exactly as in @Image1. The red face of a block is the side that person faces. The black face is the back.
+- Block with the white-topped head = THE SELLER, exactly as in @Image2.
+- Block with the black-topped head = THE GUARD, exactly as in @Image3.
+- Yellow box = a small hard yellow equipment case. THE SELLER holds the case first. At 7.0 s both people have a hand on the case. From 8.0 s THE BUYER carries the case.
+- Orange box with the long pale beam = a torch in the hand of THE GUARD and the bright beam of the torch.
+- Grey room with the wide grey steps = the entrance hall of a public aquarium at night, with a wide staircase going down, lit by blue light from the tanks.
+- Long corridor with light blue walls and grey ribs = the walk-through glass tunnel of the aquarium, exactly as in the left panel of @Image4. Bright blue water and fish all around.
+- Round room with the light blue cylinder = the round hall with one tall cylindrical jellyfish tank, 5 m high, glowing bright pale blue, exactly as in the right panel of @Image4.
+
+SCALE: THE BUYER 1.68 m; THE SELLER 1.75 m; THE GUARD 1.90 m; tunnel 3 m wide, 3 m high, 32 m long; round hall 14 m across; jellyfish tank 3 m across, 5 m high.
+
+CAMERA: four moving shots: crane down the stairs, arc around the handover, fast backward tracking through the tunnel, fast orbit around the tank, following @Video1. Every shot starts already in motion and is still moving at the cut.
+
+TIMELINE
+0.0-5.0 s, SHOT 1: The camera starts high at the right side of THE BUYER and cranes down the staircase with THE BUYER, who walks briskly down the stairs. The camera swings round behind THE BUYER to eye level as THE BUYER crosses the hall to the mouth of the glass tunnel. Inside the tunnel THE SELLER waits with the yellow case.
+5.0 s: hard cut.
+5.0-10.0 s, SHOT 2: The camera starts over the right shoulder of THE BUYER and arcs smoothly to a side view of the two people. At 7.0 s the yellow case changes hands. At 8.0 s a bright torch beam sweeps in from the left. At 9.0 s the beam hits THE SELLER, who turns the head toward the light and steps back, afraid. THE BUYER breaks into a run to the right with the case and the camera travels with THE BUYER.
+10.0 s: hard cut.
+10.0-15.0 s, SHOT 3: The camera races backward down the glass tunnel just ahead of THE BUYER. THE BUYER sprints toward the camera with the yellow case, arms pumping, coat flying. At 11.0 s THE GUARD runs into the tunnel far behind with the torch. At 15.0 s THE BUYER bursts out into the round hall.
+15.0 s: hard cut.
+15.0-20.0 s, SHOT 4: From just above head height the camera orbits fast around the jellyfish tank in the same direction as the two runners. THE BUYER sprints around the tank with the case. THE GUARD sprints behind with the torch and closes the gap from four metres to one metre. The shot ends in the middle of the chase.
+
+LOOK: photorealistic, shot on ARRI Alexa, night, strong cold blue light from the tanks on faces and floor, clear readable faces, never too dark, white torch beam, moving water reflections, Arrival-style muted grade, fine film grain, natural motion blur. Real-time speed, fast energetic movement, no slow motion.
+AUDIO: low hum of pumps, quick footsteps on stone stairs, the click of the case handle at 7.0 s, sprinting footsteps and hard breathing from 9.0 s, a shout echoing in the tunnel at 11.0 s. No music. No speech.
+KEEP: the same three people and the same place in all four shots, natural arms and legs with a real running stride, real faces, no visible blocks, no striped floors, exactly three cuts, no camera moves beyond @Video1.</pre>
+<h2 id="f5">5. Engine Twelve (30 s, one take)</h2><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=414s" target="_blank" rel="noopener">Open the video at 6:54</a><figcaption><b>6:54</b> Fire station chapter. Placed by timestamp.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=428s" target="_blank" rel="noopener">Open the video at 7:08</a><figcaption><b>7:08</b> Fire station film. Placed by timestamp.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=438s" target="_blank" rel="noopener">Open the video at 7:18</a><figcaption><b>7:18</b> Fire station film. Placed by timestamp.</figcaption></figure></div>
+<h3>A. Scene message <span class="tag pub">Published, word for word</span></h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=402s" target="_blank" rel="noopener">Open the video at 6:42</a><figcaption><b>6:42</b> The scene message.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=411s" target="_blank" rel="noopener">Open the video at 6:51</a><figcaption><b>6:51</b> Same chapter. Placed by timestamp.</figcaption></figure></div>
+<pre>ENGINE TWELVE (drama, 30 seconds, ONE continuous take, no cuts, seven steps)
+
+The point of this scene: one long take of 30 seconds through two floors, with every step on a whole second.
+
+- Place: a fire station at night. Two floors. Upstairs: a sleeping room. Downstairs: the garage with one fire engine.
+- People: the Firefighter (orange cap). Two more firefighters asleep in beds (white caps), they sit up but stay upstairs.
+- Blocks:
+  - Upstairs room: grey box room, 8 m by 10 m, 3 m high. Three beds as low grey boxes. An alarm bell on the wall: one red disc. A round hole in the floor, 1.2 m across, with the pole: one thin yellow cylinder going from the upstairs ceiling down to the garage floor.
+  - Garage: grey box room below, 10 m by 16 m, 5 m high. A row of lockers along one wall: grey boxes. A helmet on the locker shelf: one white box (the Firefighter takes it; from then it sits on the Firefighter&#x27;s head as the cap turns white, or stays as a white box parented on the head).
+  - The fire engine: one big red box, 8 m long, 2.5 m wide, 3 m high, with a darker cab part at the front, four dark wheel cylinders, and two small blue boxes on the roof (the lights). The driver door is on the left side.
+  - The garage door: one wide light-grey slab in the front wall, 5 m wide, 4.5 m high. It slides up.
+  - Outside: a grey street, two rows of grey box houses.
+- Camera (one take): starts close on the bell, pulls back to the Firefighter, follows the Firefighter to the pole, drops down through the hole with the Firefighter, follows to the lockers, makes a half circle around the fire engine while the Firefighter climbs in, flies out through the opening door in front of the engine, then rises high over the street as the engine drives away.
+- Steps:
+  1. Second 0 to 3: close on the alarm bell. At second 1 the bell starts to shake (ringing). The camera pulls back and turns to the beds. The Firefighter sits up in the nearest bed. The two others sit up.
+  2. Second 3 to 7: the Firefighter stands and runs to the pole. The camera follows behind the Firefighter.
+  3. Second 7 to 10: the Firefighter slides down the pole. The camera drops straight down through the hole beside the Firefighter and lands in the garage at second 10.
+  4. Second 10 to 14: the Firefighter runs to the lockers and takes the helmet. The camera follows at the side. At second 12 the blue lights on the fire engine start to flash (blink on and off, twice per second, until the end).
+  5. Second 14 to 19: the Firefighter runs to the driver door and climbs in (the Firefighter ends inside the cab block at second 18; show the Firefighter through an open cab side or sink the body into the cab). The camera makes a half circle around the front of the fire engine, low and close. The garage door starts to slide up at second 16 and is fully open at second 19.
+  6. Second 19 to 24: the fire engine starts to move at second 20 and drives out. The camera flies backward out through the door in front of the engine, keeping the engine&#x27;s front in frame.
+  7. Second 24 to 30: outside, the camera rises fast and high over the street and tilts down. The fire engine turns right and drives away along the street. At second 30 the engine is small and far down the street.
+Notes: the upstairs room and the garage may each have one open side or cut-away wall so the camera can see in, but the camera path itself must stay inside the rooms and go through the real hole and the real door. The inside needs to read light enough. Speeds must look human: running about 4 m/s, pole slide about 2 s, engine up to about 12 m/s at the end. Render 720 frames; you may render in two or three parallel processes over frame ranges and join them with ffmpeg to save time.</pre>
+<h3>B. Review notes</h3>
+<p>None published.</p>
+<h3>C. Reference sheets <span class="tag rec">My reconstruction</span></h3>
+<p>@Image1, the Firefighter:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a woman, about 32, 1.72 m, athletic, dark hair in a short ponytail, navy station T-shirt, dark work trousers with braces, black boots. No text on the clothes.</pre>
+<p>@Image2, station and fire engine, two panels:</p>
+<pre>Location reference sheet, 16:9, photorealistic, cinematic wide lens, muted grade, no people, no logos, no text except the number 12 on the fire engine.
+Two panels side by side. LEFT PANEL: the garage bay of an old brick fire station at night, one red fire engine with the number 12, grey steel lockers, a brass sliding pole, warm tungsten light. RIGHT PANEL: the same fire engine on a wet empty night street with brick houses and street lamps, blue lights on.</pre>
+<h3>D. Seedance prompt, final <span class="tag pub">Published, word for word</span></h3>
+<pre>Generate a new cinematic film whose camera, framing and motion follow @Video1 exactly.
+@Video1 is a coarse blockout of one continuous 30 second take with no cuts. It gives only camera movement, timing and where each subject is.
+Ignore its flat colours, grey surfaces and box shapes: nothing in the final shot is a box.
+
+CAST MAP
+- Block with the orange-topped head = THE FIREFIGHTER, exactly as in @Image1. The red face of the block is the side THE FIREFIGHTER faces. The black face is the back.
+- Two blocks with white-topped heads on the low grey boxes = two more firefighters who wake up in the beds and sit up.
+- Low grey boxes upstairs = three simple metal beds with grey blankets in the sleeping room of an old brick fire station.
+- Red disc on the wall = a brass alarm bell with a red rim. The alarm bell rings from 1.0 s.
+- Thin yellow cylinder through the round hole in the floor = a brass sliding pole.
+- Large room below = the garage bay of the fire station, exactly as in the left panel of @Image2.
+- Big red box with the open dark red frame at the front, blue boxes on top and a yellow strip = the red fire engine with the number 12, exactly as in @Image2. The blue boxes are the blue emergency lights. The yellow strip is the headlights.
+- Grey boxes along the wall = grey steel lockers. White box on the shelf = a white firefighter helmet. From 13.5 s THE FIREFIGHTER wears the white helmet.
+- Wide light grey slab in the front wall = the roll-up garage door. The garage door rolls up from 16.0 s to 19.0 s.
+- Grey street with yellow dashes and grey boxes outside = a wet empty night street with brick houses and street lamps, as in the right panel of @Image2.
+
+SCALE: THE FIREFIGHTER 1.72 m; fire engine 8 m long, 3 m high; garage 16 m long, 5 m high; sliding pole 8 m long; garage door 5 m wide.
+
+CAMERA: one continuous take: pull back from the bell, follow, drop through the floor hole, follow, half circle around the engine, backward out the door, rise over the street, following @Video1.
+
+TIMELINE
+0.0-3.0 s: Close on the alarm bell. At 1.0 s the alarm bell starts to ring and shake. The camera pulls back and turns to the beds. THE FIREFIGHTER sits up in the nearest bed. The two other firefighters sit up.
+3.0-7.0 s: THE FIREFIGHTER stands up and runs to the sliding pole. The camera follows behind THE FIREFIGHTER.
+7.0-10.0 s: THE FIREFIGHTER grabs the pole and slides down. The camera drops straight down through the round hole beside THE FIREFIGHTER and lands in the garage at 10.0 s.
+10.0-14.0 s: THE FIREFIGHTER runs to the lockers and takes the white helmet from the shelf. The camera follows at the side. At 12.0 s the blue lights on the fire engine start to flash.
+14.0-19.0 s: THE FIREFIGHTER puts the helmet on, runs to the driver door and climbs into the cab. The camera makes a low half circle around the front of the fire engine. The garage door rolls up from 16.0 s and is fully open at 19.0 s.
+19.0-24.0 s: At 20.0 s the fire engine starts to move. The camera flies backward out through the open garage door in front of the fire engine. THE FIREFIGHTER is at the wheel behind the windscreen.
+24.0-30.0 s: Outside, the camera rises fast and high over the street and tilts down. The fire engine turns right and drives away along the street with flashing blue lights. At 30.0 s the fire engine is small and far down the street.
+
+LOOK: photorealistic, shot on ARRI Alexa, wide lens, night, warm tungsten light inside the station, flashing blue light on brick walls, wet street reflections outside, Arrival-style muted grade, fine film grain, natural motion blur.
+AUDIO: a loud brass alarm bell from 1.0 s, bare feet then boots running on wooden floor, the squeak of hands on the pole, a locker door banging, a diesel engine starting at 19.0 s, the garage door rattling up, a siren starting at 24.0 s and fading into the distance. No music. No speech.
+KEEP: one continuous take with no cuts, the same firefighter from start to end, natural arms and hands, a real face, no extra text or logos, no visible blocks, no camera moves beyond @Video1.</pre>
+<h2 id="f6">6. The Record Attempt, the domino shot (12 s, one take): the Part 2 film</h2><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=6s" target="_blank" rel="noopener">Open the video at 0:06</a><figcaption><b>0:06</b> Blocks wiped against the final shot: grey slabs = giant dominoes with white dots.</figcaption></figure></div>
+<h3>A. Scene message <span class="tag rec">My reconstruction</span></h3>
+<p>The author published no scene message for this film. I derived this one from the Seedance prompt. Check on the numbers: twelve dominoes 4 m apart span 44 m; falling in 8.5 s, the wave moves at 5.2 m/s, close to a fast human run, so MIRA can plausibly stay just ahead.</p>
+<pre>THE RECORD ATTEMPT (action, 12 seconds, one continuous take)
+
+- Place: a huge empty aircraft hangar, 70 m long, 14 m high. Daylight.
+- People: Mira, running. Cihan, seated behind a desk at the far end.
+- Blocks: the hangar as a grey hall with tall window openings. Twelve giant dominoes as tall grey slabs, 5 m tall, 6 m wide, 0.8 m thick, in one row, 4 m apart, broad faces across the length of the hangar. Mira as two boxes with a cyan cap. A clipboard as one yellow box at the chest of Mira. Cihan as two boxes with an orange cap, body squashed for sitting. The desk as one brown box, 5 m past the reach of the last domino. A rubber stamp as one small white box in front of Cihan.
+- Camera: one dive from high under the roof down to Mira, then a chase behind Mira to the desk.
+- Steps:
+  1. Second 0 to 1.5: Mira starts to run beside the row toward the desk. The first domino tips.
+  2. Second 1.5 to 10: Mira runs along the row at about 5 m/s. The dominoes fall one after another just behind Mira. Each domino knocks down the next.
+  3. Second 10: the last domino slams flat on the floor. Mira stops beside the desk.
+  4. Second 10 to 12: Cihan lifts the stamp. At second 11.5 the stamp hits the desk. Cihan looks up.
+Notes: Mira runs outside the 6 m width of the falling slabs. No slab may touch Mira or the desk. Mira or the falling domino stays in frame on every second.</pre>
+<h3>B. Camera notes and the three block cameras</h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=116s" target="_blank" rel="noopener">Open the video at 1:56</a><figcaption><b>1:56</b> Note 1, with camera_1_blocks.mp4 attached. The project title reads &quot;The Record Attempt&quot;.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=128s" target="_blank" rel="noopener">Open the video at 2:08</a><figcaption><b>2:08</b> Note 2, with camera_2_blocks.mp4 attached.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=142s" target="_blank" rel="noopener">Open the video at 2:22</a><figcaption><b>2:22</b> The three block cameras side by side.</figcaption></figure><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=151s" target="_blank" rel="noopener">Open the video at 2:31</a><figcaption><b>2:31</b> Cost of the block stage: 0 video credits.</figcaption></figure></div>
+<p>Note after camera 1 <span class="tag pub">Published, word for word</span></p>
+<pre>boring and monotone - no dynamism in movement - no flyins</pre>
+<p>What that note becomes, camera 2 <span class="tag rec">My reconstruction</span></p>
+<pre>Camera: fly in through a hangar window, dive to floor height, whip pan to the falling dominoes, roll 20 degrees between two slabs, whip pan back to Mira, fly up over the row, dive again to the stamp.</pre>
+<p>Note after camera 2 <span class="tag pub">Published, word for word</span></p>
+<pre>way too dynamic - lost cinematic charm - slightly less movement please</pre>
+<p>What that note becomes, camera 3, the one used <span class="tag rec">My reconstruction</span></p>
+<p>The video at 2:15 and the skill file both confirm the structure: one fly-in, then four moves, each held two or three seconds. The specific moves are my guess.</p>
+<pre>Camera, one smooth spline, no whip pans, no rolls:
+- Second 0 to 2: fly in from high at a window down to Mira.
+- Second 2 to 4.5: track backward in front of Mira, chest height, dominoes falling behind Mira.
+- Second 4.5 to 7: slide to the side of Mira and travel alongside.
+- Second 7 to 10: rise to 7 m and show the whole falling row and the desk.
+- Second 10 to 12: descend and push slowly to the stamp and the face of Cihan. End almost still.</pre>
+<h3>C. Reference sheets <span class="tag rec">My reconstruction</span></h3>
+<p>@Image1, Mira:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a woman, about 28, 1.70 m, dark hair, cream-white jacket, dark trousers, running shoes.</pre>
+<p>@Image2, Cihan. Navy blazer and gold judge badge are from the published prompt:</p>
+<pre>Character reference sheet, one image, 16:9, plain mid-grey studio background, even soft light. The same person three times: full body from the front, full body from behind, and one large face portrait. Same face, same clothes, same proportions in all three. Neutral expression, arms relaxed. Photorealistic, sharp fabric and skin detail. No text, no labels, no logos, no props.
+PERSON: a man, about 38, 1.80 m, dark navy blazer with a small gold judge badge, white shirt, calm face.</pre>
+<h3>D. Seedance prompt, used unchanged for all three cameras <span class="tag pub">Published, word for word</span></h3><div class="shots"><figure><a class="play" href="https://www.youtube.com/watch?v=I1s7ronhLZQ&amp;t=157s" target="_blank" rel="noopener">Open the video at 2:37</a><figcaption><b>2:37</b> Same prompt, same sheets, three block videos: calm, wild, in between. The difference comes from the block video.</figcaption></figure></div>
+<pre>Generate a new cinematic film whose camera, framing and motion follow @Video1 exactly.
+@Video1 is a coarse blockout. It gives only camera movement, timing and where each subject is.
+Ignore its flat colours, grey surfaces and box shapes: nothing in the final shot is a box.
+
+CAST MAP
+- Block with the cyan-topped head = MIRA, exactly as in @Image1. The red face of the block is the side MIRA faces. MIRA runs fast.
+- Yellow box at MIRA&#x27;s chest = a yellow clipboard, held in both hands.
+- Block with the orange-topped head, seated behind the desk = CIHAN, exactly as in @Image2. CIHAN wears a dark navy blazer with a small gold judge badge.
+- Small white box in front of CIHAN = a wooden rubber stamp in CIHAN&#x27;s right hand.
+- Twelve tall grey slabs in one row = twelve giant black dominoes with white dots. The giant dominoes fall one after another, each one knocks down the next.
+- Brown box = a wooden judge&#x27;s desk with one paper certificate on it.
+- Grey hall = a huge empty aircraft hangar with a polished concrete floor, tall windows and daylight beams through dust.
+
+SCALE: MIRA 1.70 m; CIHAN 1.80 m; each giant domino 5 m tall, 6 m wide, 0.8 m thick; hangar 70 m long, 14 m high.
+
+CAMERA: one continuous take. The camera path, height, speed and framing come only from @Video1.
+
+TIMELINE
+0.0-1.5 s: MIRA starts to run. The first giant domino tips.
+1.5-10.0 s: MIRA runs along the row. Behind MIRA the giant dominoes crash down one after another. Dust rolls across the floor. The last giant domino slams flat on the floor at 10.0 s. A ring of dust bursts out.
+10.0-12.0 s: CIHAN lifts the rubber stamp with the right hand and slams the rubber stamp down on the certificate at 11.5 s. CIHAN looks up, calm.
+
+LOOK: photorealistic, shot on ARRI Alexa, wide lens, daylight beams and floating dust, Arrival-style muted grade, fine film grain, natural motion blur.
+AUDIO: deep heavy slams of the giant dominoes getting closer, running footsteps, hangar echo, one hard stamp hit at the end. No music. No speech.
+KEEP: natural arms and hands, real faces, no visible blocks, no cuts, no camera moves beyond @Video1.</pre>
+<h2 id="f7">7. The spiral ramp and the van (intro)</h2>
+<p>At 0:08 the narrator says: "Want the camera to fall down a spiral ramp, chase a van, and fly back out?" No prompt was published and none of the screenshots shows it. That one sentence is the only evidence, so everything else here is invented.</p>
+<h3>A. Scene message <span class="tag rec">My reconstruction</span></h3>
+<pre>THE SPIRAL RAMP (action, 12 seconds, one continuous take)
+
+- Place: a concrete parking garage with a spiral ramp, night.
+- People: the van driver, not visible.
+- Blocks: the ramp as a grey helix, three turns, 8 m outer radius, 4 m drop per turn, open centre. The van as one white box 5 m long with a cabin box, four dark wheels, a yellow strip at the front, red squares at the back. Outside: a grey street and grey box houses.
+- Camera: falls down the open centre of the ramp, levels out behind the van, chases the van, flies back up and out over the street.
+- Steps:
+  1. Second 0 to 3: the camera falls down the open centre of the ramp. The van drives down the ramp.
+  2. Second 3: the camera levels out 4 m behind the van.
+  3. Second 3 to 8: the camera chases the van out of the ramp into the street at 10 m/s.
+  4. Second 8 to 12: the camera rises backward over the roof of the garage. The van drives away, small.
+Notes: the camera stays 1 m clear of every solid and never passes through the ramp.</pre>
+<h3>D. Seedance prompt <span class="tag rec">My reconstruction</span></h3>
+<pre>Generate a new cinematic film whose camera, framing and motion follow @Video1 exactly.
+@Video1 is a coarse blockout. It gives only camera movement, timing and where each subject is.
+Ignore its flat colours, grey surfaces and box shapes: nothing in the final shot is a box.
+
+CAST MAP
+- White box with dark wheels = a plain white delivery van with no writing, exactly as in @Image1. The yellow strip is the headlights. The red squares are the tail lights.
+- Grey helix = the spiral ramp of a concrete parking garage, exactly as in @Image2.
+- Grey boxes outside = city houses at night, wet street, street lamps.
+
+SCALE: van 5 m long, 2.2 m high; ramp 16 m across, 12 m deep.
+
+CAMERA: one continuous take: fall down the ramp centre, level out, chase, rise backward, following @Video1.
+
+TIMELINE
+0.0-3.0 s: The camera falls down the open centre of the spiral ramp. The van drives down the ramp.
+3.0-8.0 s: The camera chases close behind the van out of the garage and along the street.
+8.0-12.0 s: The camera rises backward high above the garage. The van drives away, small.
+
+LOOK: photorealistic, shot on ARRI Alexa, wide lens, night, sodium lamps, clear readable shapes, never too dark, fine film grain, natural motion blur.
+AUDIO: rushing air, tyre squeal on concrete, engine echo, open street sound from 8.0 s. No music. No speech.
+KEEP: no visible blocks, no text, no logos, no cuts, no camera moves beyond @Video1.</pre></body></html>

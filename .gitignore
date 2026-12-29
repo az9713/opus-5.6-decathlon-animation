@@ -1,0 +1,8 @@
+.env
+*.env
+__pycache__/
+*.blend1
+code/frames/
+code/work/
+code/makehuman/
+*.wav

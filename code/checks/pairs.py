@@ -1,0 +1,12 @@
+from PIL import Image,ImageDraw,ImageFont; import subprocess; X='/tmp/decathlon_work/'; D='/tmp/decathlon/'
+ft=lambda s,b=True: ImageFont.truetype(subprocess.run(['fc-match','-f','%{file}','DejaVu Sans:bold' if b else 'DejaVu Sans:book'],capture_output=True,text=True).stdout,s)
+R=[('"The shot put sequence is not matching reality"','frames_oldhands/s03/s03_0115.jpg',(440,60,620,402),'s03_0118','Last half second of the throw:','pictures outside real athletes\' range','100 %','0 %'),
+('"The hands are flipped"','frames_oldhands/s03/s03_0031.jpg',(20,20,600,402),'s03_0028','Fingers bend toward the palm (+)','or toward the back of the hand (-)','-39 to -59°','+17 to +26°'),
+('"The arms don\'t look right"','frames_oldbody/s07/s07_0076.jpg',(290,20,672,402),'s07_0076','Hands on the head:','shoulder joints rise with the arms by','0 cm','7 cm'),
+('"It seems the athlete was hitting the beam"','frames_oldbody/s08/s08_0274.jpg',(250,60,700,402),'s08_0274','Pole vault: closest any part of the','body comes to the bar','6 cm','16 cm')]
+S=330; W=Image.new('RGB',(1500,96+len(R)*(S+20)+44),(25,25,25)); d=ImageDraw.Draw(W); d.text((24,20),'Faults you reported, measured with today\'s checks',font=ft(30),fill=(239,239,239)); d.text((560-S/2+130,66),'then',font=ft(19),fill=(156,156,156)); d.text((900-S/2+130,66),'now',font=ft(19),fill=(156,156,156))
+for j,(q,o,c,n,a,b,v0,v1) in enumerate(R):
+    y=96+j*(S+20); im=Image.open(D+o).convert('RGB').crop(c); k=S/max(im.size); im=im.resize((int(im.width*k),int(im.height*k))); W.paste(im,(24+(S-im.width)//2,y+(S-im.height)//2)); W.paste(Image.open(X+f'sweep/{n}.jpg').resize((S,S)),(24+S+16,y))
+    x=24+2*S+50; d.text((x,y+50),q,font=ft(22),fill=(239,239,239)); d.text((x,y+100),a,font=ft(19,0),fill=(156,156,156)); d.text((x,y+126),b,font=ft(19,0),fill=(156,156,156)); d.text((x,y+176),v0,font=ft(34),fill=(231,102,36)); w=d.textlength(v0,font=ft(34)); d.text((x+w+24,y+176),'→',font=ft(34,0),fill=(156,156,156)); d.text((x+w+80,y+176),v1,font=ft(34),fill=(83,155,240))
+d.rectangle((0,60,1500,94),fill=(25,25,25)); d.text((24,64),'then',font=ft(20),fill=(231,102,36)); d.text((24+S+16,64),'now',font=ft(20),fill=(83,155,240))
+d.text((24,W.height-32),'Vault value "then" is from the version you commented on; its picture shows the later old body. Other pictures are from the versions named.',font=ft(15,0),fill=(156,156,156)); W.save(D+'approval/evidence_2_your_faults.jpg',quality=90); print(W.size)

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Box video to film, step by step</title>
+<meta name="claude:search" content="A dark visual explainer of a seven-step AI film workflow, using a windmill shot as the example. It shows what goes into each step, what comes out, and which later step uses it, with a playable grey-box 3D video and a copyable prompt template for every step. Also known as a previz pipeline diagram or input/output flow chart.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17191b;--panel:#232629;--line:#4a5055;--ink:#eef0f1;--dim:#b4babe;--plan:#8fb4ff;--code:#ffd21f;--video:#22b8d6;--pics:#ee6fd0;--prompt:#ff9340;--film:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,section,footer{max-width:1200px;margin:auto;padding:0 20px}
+header{padding-top:36px}h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 12px;max-width:18ch}
+p{max-width:68ch;margin:0 0 12px}.dim{color:var(--dim)}
+.scroll{overflow-x:auto;margin:22px 0 8px}.scroll svg{display:block;width:100%;min-width:860px;height:auto}
+svg text{font-family:Figtree,system-ui,sans-serif}
+h2{font-size:30px;line-height:1.1;font-weight:800;margin:56px 0 8px}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 56px;margin-top:22px;background:var(--panel);border-radius:10px;padding:24px;position:relative}
+.step h3{grid-column:1/-1;font-size:24px;line-height:1.15;font-weight:800;margin:0 0 16px}
+.step h3 small{font-size:15px;font-weight:400;color:var(--dim);display:block;margin-top:4px}
+.step h4{font-size:14px;font-weight:600;color:var(--dim);margin:0 0 8px}
+.out{position:relative}.out::before{content:"";position:absolute;left:-46px;top:44px;width:26px;height:3px;background:var(--ink)}
+.out::after{content:"";position:absolute;left:-28px;top:37.5px;border:8px solid transparent;border-left:12px solid var(--ink)}
+.chip{display:inline-block;font-weight:600;font-size:15px;color:#111;background:var(--c);border-radius:5px;padding:4px 10px;margin:0 6px 8px 0}
+.say{background:#111315;border-radius:10px 10px 10px 2px;padding:10px 14px;margin:4px 0 0;font-size:15px}
+.next{margin:14px 0 0;font-size:15px;color:var(--dim)}
+video,img,.art{display:block;width:100%;border-radius:6px;background:#000}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0}figcaption{font-size:14px;color:var(--dim);margin-top:6px}
+.t{display:grid;grid-template-columns:74px 1fr;gap:6px 12px;font-size:15px;align-items:center}.t b{font-variant-numeric:tabular-nums}
+.t i{font-style:normal;background:#33425f;border-radius:4px;padding:5px 10px;width:var(--w);margin-left:var(--l)}
+.map{display:grid;gap:8px;font-size:15px}.map div{display:grid;grid-template-columns:34px 1fr 1.2fr;gap:12px;align-items:center;background:#111315;border-radius:5px;padding:8px 12px}
+.sw{width:34px;height:24px;border-radius:3px}
+ul{margin:0;padding-left:20px}
+.type{grid-column:1/-1;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:14px 0 8px}.bar b{font-size:17px}.bar span{color:var(--dim);font-size:15px;font-weight:400}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#111315;border-radius:6px;padding:16px;font:14px/1.6 ui-monospace,Consolas,Menlo,monospace}mark{background:#5b4a00;color:#ffe680;border-radius:3px;padding:0 3px}
+button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--ink);color:#111;cursor:pointer}button:hover{background:#fff}button:focus-visible{outline:3px solid var(--video);outline-offset:2px}footer{padding-bottom:60px;font-size:15px}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr);padding:18px}.out{margin-top:46px}.out::before{left:12px;top:-36px;width:3px;height:18px}.out::after{left:5.5px;top:-20px;border:8px solid transparent;border-top:12px solid var(--ink)}.t i{width:auto;margin-left:0}}
+</style></head><body>
+<header>
+<h1>How one idea becomes a film in seven steps</h1>
+<p>Each step makes one thing, and a later step uses it. Three of those things meet in Step 7: the <b>box video</b> gives the movement, the <b>pictures</b> give the looks, and the <b>prompt</b> says which box is what.</p>
+<div class="scroll"><svg viewBox="0 0 1160 440" role="img" aria-label="The idea becomes a plan. The plan feeds the box code, box video and pictures. The approved box video, the pictures and the film prompt meet in step 7 and become the film.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#eef0f1"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a4d"/></marker></defs>
+<g id="map"></g></svg></div>
+<p class="dim">This shows the main links. Red dashed lines are the repairs. Wrong movement goes back to Step 4; a wrong object goes back to Step 6.</p>
+</header>
+<section>
+<h2>The windmill, one step at a time</h2>
+<p>Left is what goes in. Right is what comes out. A colour always means the same thing.</p>
+<p>Under each step is a template for your own film. Use them all in the same Claude chat, in order, so Claude remembers the earlier steps. Replace the <mark>[HIGHLIGHTED]</mark> parts.</p>
+<div id="steps"></div>
+</section>
+<footer><h2>What is real here</h2>
+<p>The box video and box frames are real: I ran CyberJungle's own free windmill script in Blender. The reference pictures and the film frame are <b>drawings I made</b> to show the idea. The real film is in <a style="color:#22b8d6" href="https://www.youtube.com/watch?v=I1s7ronhLZQ">his video</a>. The film prompt lines are shortened from his published prompt. The full plan in Step 1 follows his format, with a last line I added. The other templates are my generic versions of his rules. I have not run the templates end to end. Try them first on 5 to 8 seconds with one person, one object and one camera move.</p></footer>
+<script type="text/plain" id="tpl">
+@1|The full plan, in Jungle's format|Fill in. Best control
+[TITLE] ([GENRE], [LENGTH, 4 to 30] seconds, one continuous take)
+
+- Place: [WHERE]. [WEATHER, LIGHT]. [ANYTHING ALREADY MOVING].
+- People: [NAME], [CLOTHES]. [NAME], [CLOTHES].
+- Blocks: [SETTING] as [GREY SHAPE]. [BUILDING] as [GREY SHAPE] with [OPENINGS]. [MOVING THING] as [SHAPE], [SPEED]. [NAME] as two boxes with a [COLOUR] cap. [KEY OBJECT] as one [COLOUR] box [WHERE].
+- Camera: starts [WHERE], [MOVE], [MOVE], [MOVE], ends [WHERE].
+- Steps:
+  1. Second 0 to [N]: the camera [MOVE]. [WHAT HAPPENS].
+  2. Second [N] to [N]: the camera [MOVE]. At second [N], [SINGLE EVENT].
+  3. Second [N] to [N]: the camera [MOVE]. [NAME] [ACTION].
+  4. Second [N]: [NAME] [KEY ACTION].
+  5. Second [N] to [LENGTH]: the camera [FINAL MOVE]. [HOW IT ENDS].
+Notes: [REAL SPEEDS]. [WALLS THAT MAY BE CUT AWAY]. [ANYTHING THAT MUST BE RIGHT].
+
+Check this plan for problems and tell me what you find. Build nothing yet.
+@1|Quick version: Claude writes the plan for you|Fill in. Use instead of the full plan, then edit the seconds
+I want to plan a [LENGTH, 4 to 30]-second film shot called [TITLE]. Genre: [GENRE]. One continuous take.
+
+Place: [WHERE, TIME OF DAY, WEATHER]
+People: [NAME = SHORT DESCRIPTION], [NAME = SHORT DESCRIPTION]
+Important objects: [OBJECT], [OBJECT]
+What happens: [2 TO 4 SENTENCES, START TO END]
+Camera: starts [WHERE], then [MOVE], then [MOVE], ends [WHERE]
+
+Turn this into a scene plan with: place, people, objects with real sizes in metres, one camera path, and timed steps.
+Put every event on a whole second. Use at most 4 events per 15 seconds. Use realistic speeds.
+Show me the plan only. Build nothing yet.
+@2|The box code|Paste as is
+Convert the plan into simple 3D boxes using these rules:
+- Each person is two boxes, a body and a smaller head. No arms or legs.
+- Body colours: front red, sides green, back black.
+- Give each person a different cap colour on top of the head.
+- Give each important object one simple shape in its own bright colour.
+- Buildings, ground and furniture are grey, at real size in metres.
+- Keep any shapes and colours the plan already names.
+- Exception: if people fall, crash or fight, use jointed arms and legs and a physics simulation.
+
+Show me a table: box, colour, what it really is. Build nothing yet.
+@3|Build and check|Paste as is
+Write a Blender Python script for this scene and run it without opening Blender.
+First render one still per second and look at every still. Check that:
+- the main subject is in frame
+- the right event happens on the right second
+- the camera is not inside a wall
+- I can tell which way each person faces
+Fix any problems. Then render the full video: flat colours, light background, 1280x720, 24 fps, MP4, exact planned length.
+Show me the video and tell me what you fixed. Do not use any paid service.
+@4|Camera notes|Fill in, repeat until happy
+Change only the camera. Keep the people, objects and event times.
+Problem: [TOO SLOW / TOO WILD / BORING / SUBJECT LEAVES FRAME] at second [NUMBER].
+I want: [WHAT YOU WANT TO FEEL OR SEE].
+Render the box video again.
+@4|When you like it|Paste as is
+The camera is approved.
+@5|Reference pictures|Fill in
+Write one image prompt for each main person and one for each main place.
+
+Person pictures: the same person from the front, from the back, and as a large face portrait, on a plain grey background. No text.
+Place pictures: the place in the light and weather of the scene. No people, no text.
+
+Looks:
+- [NAME]: [AGE, BUILD, HAIR, FACE, CLOTHES]
+- [PLACE]: [MATERIALS, AGE, LIGHT, MOOD]
+
+Show me the prompts and the cost. Do not generate anything until I say OK.
+@6|The film prompt|Paste as is
+Write the prompt for the video model. The box video is @Video1. The pictures are @Image1, @Image2 and so on, people first, then places. Use this order:
+
+1. RULE: Generate a new cinematic film whose camera, framing and motion follow @Video1 exactly. @Video1 is a rough blockout. Ignore its colours and box shapes.
+2. CAST MAP: one line for every box: "(colour and shape) = (what it really is), as in @Image(number)". For each object, say what it is made of and whether it is fixed or carried. Explain that a person's red side is the front.
+3. SCALE: real sizes.
+4. CAMERA: the path in one line, ending "following @Video1".
+5. TIMELINE: the same seconds as the plan.
+6. LOOK and AUDIO: camera style, light, weather, colour, sounds. No music or speech unless I asked for it.
+7. KEEP: natural hands, real faces, no visible boxes, no text, no cuts, no extra camera moves.
+
+Check that every box in the scene has a line. Show me the prompt. Generate nothing yet.
+@7|Get the price first|Fill in
+Use [VIDEO MODEL]. It must accept a reference video. Quote me the price of a cheap low-resolution test and of the final at [RESOLUTION]. Attach the box video, the pictures and the prompt. Wait for my OK.
+@7|If an object looks wrong|Fill in
+At second [NUMBER], the [OBJECT] looks like [WHAT YOU SEE]. It should be [WHAT IT IS, MATERIAL, FIXED OR CARRIED], not [WRONG THING].
+Change only its line in the cast map. Show me the new line and the price. Wait for my OK.
+</script>
+<script>{
+const T=document.getElementById('tpl').textContent.trim().split(/^@(?=\d\|)/m).filter(Boolean).map(x=>{const i=x.indexOf('\n'),h=x.slice(0,i).split('|');return{n:+h[0],name:h[1],how:h[2],text:x.slice(i+1).trim()}});
+const tpl=n=>T.map((t,i)=>t.n===n?`<div class="bar"><b>${t.name} <span>${t.how}</span></b><button id="copy${i}" data-i="${i}" aria-label="Copy template: ${t.name}">Copy</button></div><pre>${t.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[[^\]]+\]/g,'<mark>$&</mark>')}</pre>`:'').join('');
+const C={plan:['Plan','--plan'],code:['Box code','--code'],video:['Box video','--video'],ok:['Approved box video','--video'],pics:['Reference pictures','--pics'],prompt:['Film prompt','--prompt'],film:['Film','--film']};
+const chip=k=>`<span class="chip" style="--c:var(${C[k][1]})">${C[k][0]}</span>`;
+// overview: x,y,w,title,maker,colour
+const N=[[10,180,130,'Your idea','you type it','#5a6166','#fff'],[190,180,150,'1. Plan','you + Claude','#8fb4ff'],[400,60,150,'2. Box code','Claude','#ffd21f'],[600,60,150,'3. Box video','Claude + Blender','#22b8d6'],[800,60,150,'4. Approved video','you decide','#22b8d6'],[600,180,150,'5. Pictures','image model','#ee6fd0'],[600,310,150,'6. Film prompt','Claude','#ff9340'],[1000,180,150,'7. Film','video model','#ffffff']];
+const P=[['M140 215H186'],['M340 205H370V95H396'],['M550 95H596'],['M750 95H796'],['M340 215H596'],['M340 225H370V345H596'],['M475 130V330H596'],['M675 250V306'],['M950 95H1075V176'],['M750 215H996'],['M750 345H1040V254'],['M1110 250V415H675V384',1],['M1130 180V25H875V56',1]];
+const L=[[873,200,'looks'],[1010,86,'movement'],[873,336,'which box is what'],[900,407,'object is wrong','#ff8a80'],[1000,17,'movement is wrong','#ff8a80'],[532,207,'who, where'],[440,366,'timing'],[538,322,'colours']];
+document.getElementById('map').innerHTML=P.map(p=>`<path d="${p[0]}" fill="none" stroke="${p[1]?'#ff5a4d':'#eef0f1'}" stroke-width="2.5" ${p[1]?'stroke-dasharray="7 6"':''} marker-end="url(#${p[1]?'r':'a'})"/>`).join('')
++N.map(n=>`<rect x="${n[0]}" y="${n[1]}" width="${n[2]}" height="70" rx="7" fill="${n[5]}"/><text x="${n[0]+n[2]/2}" y="${n[1]+31}" text-anchor="middle" font-size="16.5" font-weight="800" fill="${n[6]||'#111'}">${n[3]}</text><text x="${n[0]+n[2]/2}" y="${n[1]+52}" text-anchor="middle" font-size="13.5" fill="${n[6]||'#222'}">${n[4]}</text>`).join('')
++L.map(l=>`<text x="${l[0]}" y="${l[1]}" text-anchor="middle" font-size="14" fill="${l[3]||'#d5dadd'}">${l[2]}</text>`).join('');
+const time=[['0-3 s',0,3,'Fly up the hill'],['3-6 s',3,6,'Between sails'],['6-9 s',6,9,'Window, stairs'],['9-12 s',9,12,'Onto balcony'],['12-15 s',12,15,'Brake, half circle']];
+const plan='<div class="t">'+time.map(t=>`<b>${t[0]}</b><i style="--l:${t[1]/15*62}%;--w:38%">${t[3]}</i>`).join('')+'</div>';
+const rows=[['#ff7a00','Orange cap','the Miller'],['#22b8d6','Four long cyan boxes','the sails'],['#ffd21f','Yellow box','the brake lever'],['#d63fae','Magenta slab','the balcony door'],['#8b9094','Grey cylinder','the stone tower']];
+const map=(f)=>'<div class="map">'+rows.map((r,i)=>`<div><span class="sw" style="background:${r[0]}"></span><span>${r[1]}</span><b>${f?f[i]:r[2]}</b></div>`).join('')+'</div>';
+const man=(x,back)=>`<g transform="translate(${x} 0)"><circle cx="0" cy="38" r="11" fill="${back?'#9a5a2c':'#d9a582'}"/>${back?'':'<path d="M-11 36a11 11 0 0 1 22 0l-4-5h-14z" fill="#a8602e"/><path d="M-7 43q7 9 14 0v5q-7 6-14 0z" fill="#8f5a38"/>'}<path d="M-17 53q17-8 34 0l5 62h-44z" fill="#4c3626"/>${back?'<path d="M0 90v25" stroke="#2f2017" stroke-width="2"/>':'<path d="M0 52v63" stroke="#2f2017" stroke-width="2"/>'}<path d="M-13 115h10v26h-12zM3 115h10l2 26H3z" fill="#26201c"/></g>`;
+const sheet=`<svg class="art" viewBox="0 0 320 180" role="img" aria-label="Drawing of the Miller from the front, back and face"><rect width="320" height="180" fill="#8a8d8f"/><g transform="translate(0 12)">${man(48)}${man(118,1)}</g><g transform="translate(236 12)"><path d="M-58 168q8-52 58-52t58 52z" fill="#4c3626"/><ellipse cy="72" rx="36" ry="45" fill="#d9a582"/><path d="M-37 66q-4-46 37-46t37 46q-9-26-20-28t-34 0-20 28z" fill="#a8602e"/><path d="M-34 82q34 14 68 0-2 40-34 42-32-2-34-42z" fill="#8f5a38"/><circle cx="-13" cy="68" r="3.4" fill="#222"/><circle cx="13" cy="68" r="3.4" fill="#222"/><path d="M-9 97h18" stroke="#5a3322" stroke-width="3"/></g></svg>`;
+const sky=(id)=>`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="#30373d"/><stop offset="1" stop-color="#9aa4a6"/></linearGradient></defs><rect width="320" height="180" fill="url(#${id})"/>`;
+const mill=`<svg class="art" viewBox="0 0 320 180" role="img" aria-label="Drawing of a stone windmill on a green hill under storm clouds">${sky('s1')}<path d="M0 45q50-22 90 0t100-4 130 2V0H0z" fill="#23292e"/><path d="M0 150q160-46 320 0v30H0z" fill="#4d6238"/><path d="M143 62h34l9 76h-52z" fill="#8c8275"/><path d="M141 62q19-26 38 0z" fill="#4a3b2f"/><path d="M130 92h60v5h-60z" fill="#5b4632"/><rect x="153" y="108" width="12" height="13" fill="#1d1a17"/><g stroke="#5b4632" stroke-width="3"><path d="M160 60L104 22M160 60L216 98M160 60L198 4M160 60L122 116"/></g><g fill="#d2c6ab" opacity=".85"><path d="M150 50L104 20l-5 9 44 30zM170 70l46 30 5-9-44-30zM166 46l28-44 9 5-28 44zM154 74l-28 44-9-5 28-44z"/></g></svg>`;
+// film frame traced over the composition of the last box frame
+const film=`<svg class="art" viewBox="0 0 480 270" role="img" aria-label="Drawing of the final film frame with the same layout as the box frame"><defs><linearGradient id="s2" x2="0" y2="1"><stop stop-color="#2b3238"/><stop offset="1" stop-color="#a3adae"/></linearGradient><linearGradient id="st"><stop stop-color="#94897b"/><stop offset="1" stop-color="#4b453d"/></linearGradient></defs><rect width="480" height="270" fill="url(#s2)"/><path d="M0 60q80-34 150-6t170-8 160 6V0H0z" fill="#22282d"/><path d="M0 222q240-16 480-4v52H0z" fill="#465a33"/><path d="M202 0h200l42 234H200z" fill="url(#st)"/><g stroke="#3b352e" opacity=".5"><path d="M205 40h205M203 80h214M202 120h222M202 160h229M202 195h235"/></g><rect x="176" y="152" width="36" height="78" fill="#6b4527"/><path d="M160 238q160-14 320 12v20H150z" fill="#5a4028"/><path d="M226 180q12-7 24 0l3 60h-30z" fill="#4c3626"/><circle cx="238" cy="170" r="9" fill="#d9a582"/><path d="M229 168a9 9 0 0 1 18 0l-4-4h-10z" fill="#a8602e"/><path d="M232 190L212 226" stroke="#d9a582" stroke-width="5"/><path d="M196 236L222 218" stroke="#1d1e20" stroke-width="5"/><g stroke="#38281a" stroke-width="4" fill="none"><path d="M150 214q160-14 330 6"/><path d="M168 212v40M240 208v44M316 209v44M392 212v44M462 217v40"/></g><g fill="#c9bd9f"><path d="M76 0h32l-4 82H88zM74 105h26l6 165H70z"/><path d="M36 146L88 86v26L38 160zM102 74L390 0h70L108 104z"/></g><g stroke="#4a3622" stroke-width="4"><path d="M92 0L88 270M36 153L425 0"/></g><path d="M78 74l28-7 3 34-28 6z" fill="#33261a"/></svg>`;
+const fig=(h,c)=>`<figure>${h}<figcaption>${c}</figcaption></figure>`;
+const S=[
+['1. Write the plan','You decide the camera and the seconds. Claude checks the plan, or drafts it for you','<p class="say">A miller runs up a windmill in a storm and pulls the brake.</p>',plan,['plan'],'Used by Steps 2, 3, 5 and 6'],
+['2. Turn things into coded boxes','Claude gives every object a shape and a colour',chip('plan'),map(),['code'],'Used by Steps 3 and 6'],
+['3. Build the box video','Claude writes a Blender script, runs it and checks its own frames',chip('plan')+chip('code'),'<video src="box-video.mp4" poster="f03.jpg" controls muted loop playsinline preload="metadata"></video><p class="next">Press play. This is the real 15-second box video.</p>',['video'],'Used by Step 4'],
+['4. Fix the camera','You watch and give notes. Repeat until it feels right',chip('video')+'<p class="say">Stay longer on the balcony at the end.</p>','<img src="f12.jpg" alt="Box frame at second 12: the Miller box pulls the yellow lever">',['ok'],'Used by Step 7'],
+['5. Make the pictures','An image model draws the looks that the boxes lack',chip('plan')+'<p class="say">Ginger hair, long brown work coat. Old stone windmill, storm clouds.</p>','<div class="two">'+fig(sheet,'The Miller: front, back, face')+fig(mill,'The windmill on its hill')+'</div>',['pics'],'Used by Steps 6 and 7'],
+['6. Write the film prompt','Claude translates every box into a real thing',chip('plan')+chip('code')+chip('pics'),map(['THE MILLER, as in picture 1','wooden sails with torn canvas','iron lever, bolted to the floor','small wooden door','old stone windmill, as in picture 2']),['prompt'],'Used by Step 7. The prompt also repeats the timing from the plan'],
+['7. Make the film','The video model combines all three. This is the step that costs real money',chip('ok')+chip('pics')+chip('prompt')+'<ul><li>Box video: where and when</li><li>Pictures: what it looks like</li><li>Prompt: which box is what</li></ul>','<div class="two">'+fig('<img src="f15.jpg" alt="Last box frame">','Box video, second 15')+fig(film,'Film, second 15 (drawing)')+'</div><p class="next">Same layout, new surface.</p>',['film'],'Object wrong? Back to Step 6. Movement wrong? Back to Step 4']];
+document.getElementById('steps').innerHTML=S.map(s=>`<article class="step"><h3>${s[0]}<small>${s[1]}</small></h3><div><h4>Goes in</h4>${s[2]}</div><div class="out"><h4>Comes out</h4>${s[4].map(chip).join('')}${s[3]}<p class="next">${s[5]}.</p></div><div class="type"><h4>What you type</h4>${tpl(+s[0][0])}</div></article>`).join('');
+document.getElementById('steps').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(T[b.dataset.i].text);b.textContent='Copied'}catch{getSelection().selectAllChildren(b.parentElement.nextElementSibling);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy',2500)});
+}</script></body></html>

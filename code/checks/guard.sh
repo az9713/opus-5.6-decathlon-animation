@@ -1,0 +1,2 @@
+# keeps the renders inside memory: if less than 900 MB is left, pause (not kill) the smallest render until there is room
+while true; do a=$(free -m | awk 'NR==2{print $7}'); if [ $a -lt 900 ]; then p=$(ps ax -o pid,rss,args --sort=rss | grep -E "sweep.py|inj.py" | grep -v grep | awk '$2>300000{print $1}' | head -1); echo "$(date +%T) low $a, pausing $p"; kill -STOP $p; sleep 60; kill -CONT $p; fi; sleep 2; done

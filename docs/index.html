@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>The Last Chance</title>
+<meta name="description" content="A two and a half minute decathlon film made with code: Blender, Python and measured human motion. No AI video model.">
+<meta property="og:title" content="The Last Chance">
+<style>
+:root{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--text2:#cbd5e1;--muted:#94a3b8;--a1:#fb923c;--a2:#2dd4bf;--line:#334155}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text2);font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 60px}h1{color:var(--text);margin:.1em 0 .2em;font-size:2.1rem}h2{color:var(--text);font-size:1.25rem;margin:2em 0 .6em}.sub{color:var(--muted);margin:0 0 1.2em;max-width:46em}
+.film{position:relative}video{width:100%;height:auto;aspect-ratio:1280/536;background:#000;border-radius:10px;border:1px solid var(--line);display:block}
+@media(max-width:600px){#play{scale:.62;translate:0 -14px}}
+#play{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:5px solid #fff;background:rgba(10,14,22,.75);cursor:pointer;display:none}#play::after{content:"";position:absolute;left:34px;top:24px;border-left:32px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent}#play:hover,#play:focus-visible{background:var(--a1)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}.jump button{font:inherit;font-size:.92rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;cursor:pointer}.jump button:hover{border-color:var(--a2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;color:var(--text2);text-decoration:none;display:block}.card b{color:var(--a2);display:block}a.card:hover{border-color:var(--a2)}a{color:var(--a2)}
+img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}small{color:var(--muted)}
+</style></head>
+<body><main>
+<h1>The Last Chance</h1>
+<p class="sub">Ten events, one last chance at gold, and one runner he still has to beat. Two and a half minutes, made with code: Blender, Python and measured human motion. No AI video model, no paid service.</p>
+<div class="film"><video id="v" controls preload="metadata" poster="poster.jpg" playsinline><source src="film.mp4" type="video/mp4">Your browser cannot play this video. <a href="film.mp4">Download it</a>.</video><button id="play" type="button" aria-label="Play the film"></button></div>
+<ul class="jump" id="jump" aria-label="Jump to a scene"></ul>
+<h2>How it was made</h2>
+<div class="grid">
+<a class="card" href="journey.html"><b>The development journey</b>Every decision, every wrong turn, three final renders of which two were thrown away, and how 47 planted faults settled the anatomy question.</a>
+<a class="card" href="https://github.com/az9713/opus-5.6-decathlon-animation"><b>The code</b>All scenes, the athlete, the stadium, the soundtrack, the prompts and the measuring tools.</a>
+<a class="card" href="film.mp4" download><b>Download the film</b>1280 x 536, 24.5 MB.</a>
+</div>
+<h2>The method it started from</h2>
+<div class="grid">
+<a class="card" href="windmill/index.html"><b>Box video to film, step by step</b>CyberJungle's previz workflow, explained with his windmill scene.</a>
+<a class="card" href="three-prompts.html"><b>Three prompts behind the windmill film</b>Templates, what his skill file adds, the exact prompts, and picture prompts.</a>
+<a class="card" href="prompts-matched.html"><b>Prompts matched to the video</b>Each prompt next to the moment in his video where it matters.</a>
+</div>
+<h2>From first test to finished film</h2>
+<a href="journey.html"><img src="img/look_100m.jpg" width="1680" height="1072" loading="lazy" alt="The 100 metres in four versions, from the first C++ renderer to the finished film"></a>
+<p><small>Motion reference: AthleticsPose by T. Suzuki, R. Tanaka, C. Yeung and K. Fujii (2025), <a href="https://github.com/SZucchini/AthleticsPose">github.com/SZucchini/AthleticsPose</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, adapted. Human model: MakeHuman (CC0). The film is shared under the same licence, for non-commercial use. All faces are invented.</small></p>
+</main>
+<script>
+const v=document.getElementById('v'),p=document.getElementById('play'),J=[['Four years ago',0],['100 m',10],['Long jump',23],['Shot put',35],['High jump',46],['400 m',59],['Hurdles',71],['Discus',83],['Pole vault',96],['Javelin',112],['1500 m',123],['Medal',147]];
+p.style.display='block';const go=()=>v.play().catch(()=>{});p.onclick=go;v.addEventListener('play',()=>p.style.display='none');
+for(const [n,t] of J){const l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{v.currentTime=t;go();v.scrollIntoView({block:'nearest'})};l.append(b);document.getElementById('jump').append(l)}
+if(location.hash==='#play')go();
+</script>
+</body></html>

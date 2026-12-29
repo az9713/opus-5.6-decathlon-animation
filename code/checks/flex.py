@@ -1,0 +1,2 @@
+import numpy as np,sys; X='/tmp/decathlon_work/'; s,a,b,st=sys.argv[1],*map(int,sys.argv[2:5]); J=np.load(X+f'mp/j_{s}.npy'); f=lambda A,B,C:180-np.degrees(np.arccos(np.clip(((A-B)*(C-B)).sum(-1)/np.linalg.norm(A-B,axis=-1)/np.linalg.norm(C-B,axis=-1),-1,1)))
+for i in range(a-1,b,st): j=J[i]; print(i+1,'elbow L %.0f R %.0f knee L %.0f R %.0f'%(f(j[0],j[2],j[4]),f(j[1],j[3],j[5]),f(j[6],j[8],j[10]),f(j[7],j[9],j[11])))

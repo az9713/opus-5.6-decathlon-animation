@@ -1,0 +1,11 @@
+p='/tmp/decathlon/film.py'; s=open(p).read()
+def r(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+r("    def beta(s,t): return .30\n    def height(s,t): return float(s.Hz","    def beta(s,t): return .30\n    def foot(s,i,t): s.now=t; return Runner.foot(s,i,t)\n    def leg(s,u,e): return Runner.leg(s,u,mixf(.35,1,sm(s.now,.4,2)))          # the first steps swing low over the track\n    def height(s,t): return float(s.Hz")
+r("track([(-1,(.80,)),(0,(.80,)),(.18*k,(.812,))","track([(-1,(.82,)),(0,(.82,)),(.18*k,(.822,))")
+r("set_=set_position(s.line,s.y,53)","set_=set_position(s.line,s.y,86)")
+r("HD=staticmethod(track([(0,(53,)),(.36,(40,)),(.9,(34,)),(1.4,(24,)),(1.9,(14,)),(2.4,(8,))]))","HD=staticmethod(track([(0,(86,)),(.36,(58,)),(.9,(48,)),(1.4,(34,)),(1.9,(20,)),(2.4,(10,))]))")
+open(p,'w').write(s)
+p='/tmp/decathlon/rig.py'; s=open(p).read()
+r("P=Vector((line-.50,y,.80+.006*breath)); d=dict(P=P,Rp=rot(103,0),Rc=rot(108+1.2*breath,0)","P=Vector((line-.50,y,.82+.002*breath)); d=dict(P=P,Rp=rot(103,0),Rc=rot(108+.5*breath,0)")
+open(p,'w').write(s)

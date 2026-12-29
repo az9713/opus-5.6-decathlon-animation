@@ -1,0 +1,18 @@
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+BG,INK,SEC,GR,BL,OR='#191919','#efefef','#9c9c9c','#303030','#338ced','#e76624'; plt.rcParams.update({'font.family':'DejaVu Sans','text.color':INK})
+f=plt.figure(figsize=(11,9.6),dpi=150,facecolor=BG); f.text(.02,.970,'Can a fault still hide? 47 faults planted on purpose',fontsize=16,fontweight='bold'); f.text(.02,.955,'Backward knees and elbows, flipped hands, twisted feet, broken wrists, in 11 of 12 scenes.\nThe reviewers judged 537 pictures without knowing which were planted.',fontsize=9.8,color=SEC,va='top',linespacing=1.4)
+a=f.add_axes([.27,.755,.68,.145]); a.set_facecolor(BG)
+for i,(n,v,c) in enumerate((('Measurements',47,BL),('Reviewers 1 and 3, by eye',22,'#8a8a8a'),('Reviewers 2 and 4, by eye',22,'#8a8a8a'))): a.barh(-i,v,.52,color=c); a.text(v+.6 if v<47 else v-.8,-i,f'{v} of 47',va='center',ha='left' if v<47 else 'right',fontsize=12,fontweight='bold',color=INK)
+a.set_yticks([0,-1,-2],['Measurements','Reviewers 1 and 3, by eye','Reviewers 2 and 4, by eye'],fontsize=11.5,color=INK); a.set_xlim(0,47); a.set_xticks([]); a.tick_params(length=0); [s.set_visible(False) for s in a.spines.values()]
+f.text(.02,.715,'Blind rounds: real film pictures that a reviewer called faulty',fontsize=16,fontweight='bold')
+for x,t,n,q in ((.02,'Round 1','7 of 197','6 arm or leg overlaps: fixed. 1 false alarm.'),(.36,'Round 2','3 of 293','hand in the track: fixed'),(.66,'Round 3','0 of 89','sample of the pictures changed after round 2')): f.text(x,.684,t,fontsize=10.5,color=SEC); f.text(x,.650,n,fontsize=17,fontweight='bold',color=BL if n[0]=='0' else INK); f.text(x,.630,q,fontsize=9.3,color=SEC)
+f.text(.02,.575,'Real faults behind this, now measured in every picture of the film',fontsize=16,fontweight='bold'); f.text(.02,.552,'Deepest point of skin inside something it should only touch, in centimetres',fontsize=9.8,color=SEC)
+R=[('1500 m: hand in the track',13.2,.8),('Pole vault: arm in the foam',12,1.2),('1500 m: rival\'s hand in his thigh',7.6,1.2),('Shot put: hand in the knee',7.4,1.2),('Opening: knees in the track',6.7,.9),('1500 m: rival\'s hand in the shoulder',6.0,1.9),('Hurdles: hand in the leg',5.4,1.2),('Most scenes: toes in the ground',5.2,1.0),('High jump: leg in leg, arm in shin',4.7,1.3),('100 m: fingers in the track',4.0,.8),('Discus: hands in the head',3.7,1.2),('Pole vault: arm in the head',3.6,1.2)]
+b=f.add_axes([.32,.09,.63,.445]); b.set_facecolor(BG); n=len(R)
+for z in range(0,15,2): b.plot([z,z],[-.5,n-.5],color=GR,lw=.8,zorder=0)
+for i,(t,o,w) in enumerate(R):
+    y=n-1-i; b.plot([w,o],[y,y],color='#474747',lw=2,zorder=1); b.scatter([o],[y],s=95,color=OR,edgecolor=BG,lw=2,zorder=3); b.scatter([w],[y],s=95,color=BL,edgecolor=BG,lw=2,zorder=3); b.text(o+.3,y,f'{o:g}',va='center',fontsize=11)
+b.set_yticks(range(n),[r[0] for r in R][::-1],fontsize=11,color=INK); b.set_xlim(0,14.6); b.set_xticks(range(0,15,2),[f'{z} cm' for z in range(0,15,2)],color=SEC); b.tick_params(length=0); [s.set_visible(False) for s in b.spines.values()]
+h=[plt.Line2D([],[],marker='o',ls='',ms=9,color=c) for c in (OR,BL)]; b.legend(h,['before','now, at most'],loc='lower right',frameon=False,fontsize=11,labelcolor=INK)
+f.text(.02,.03,'Limit: 1.2 cm, about what skin gives when pressed. Allowed on purpose: seated body on the ground (2.9 cm), two people holding hands (1.9 cm), feet in the sand (11.6 cm).\nThe measuring tool for backward joints was finished after the first review, so 47 of 47 proves these kinds of fault are caught, not that every kind is.',fontsize=8.6,color=SEC,linespacing=1.5)
+f.savefig('/tmp/decathlon/approval/evidence_3_planted_faults.png',facecolor=BG)
