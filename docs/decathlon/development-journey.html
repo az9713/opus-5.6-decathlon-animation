@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>Decathlon, the second film: development journey</title>
-<meta name="description" content="Two decathlon films by the same model, Opus 5.6. The first needed about forty hours of anatomy corrections from its user. The second needed none. Why, and what that hid.">
+<meta name="description" content="Two decathlon films by the same model, Opus 5.6. The first needed about forty hours of anatomy corrections from its user. The second needed none. Why, what that hid, and how the hidden arm faults were repaired.">
 <style>:root{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--text2:#cbd5e1;--muted:#94a3b8;--a1:#fb923c;--a2:#2dd4bf;--line:#334155}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text2);font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{overflow-wrap:anywhere;max-width:860px;margin:0 auto;padding:24px 16px 80px}
 h1,h2,h3{color:var(--text);line-height:1.25}h1{font-size:1.9rem}h2{margin-top:2.8rem;padding-top:1rem;border-top:1px solid var(--line)}h3{margin-top:2rem}a{color:var(--a2)}b{color:var(--text)}
@@ -12,12 +12,12 @@ code{background:var(--card);padding:.1em .35em;border-radius:4px;font-size:.88em
 </style></head><body><main>
 <p><a href="../index.html">The first film</a> · <a href="../journey.html">The first film's journey</a></p>
 <h1>Decathlon, the second film: why nobody had to correct the anatomy this time</h1>
-<p>Opus 5.6 made two decathlon films. In the first, <a href="../index.html">The Last Chance</a>, about forty hours went into anatomy, because the user kept finding wrong hands, arms and legs. In the second, shown here, the user gave one request and no anatomy corrections at all. Same model, same free tools, same ten events.</p>
+<p>Opus 5.6 made two decathlon films. In the first, <a href="../index.html">The Last Chance</a>, about forty hours went into anatomy, because the user kept finding wrong hands, arms and legs. In the second, shown here, the user gave one request and no anatomy corrections before delivery. Same model, same free tools, same ten events.</p>
 <figure><video id="v" controls preload="metadata" poster="poster.jpg" playsinline><source src="decathlon.mp4" type="video/mp4">Your browser cannot play this video. <a href="decathlon.mp4">Download it</a>.</video>
 <ul class="jump" id="jump" aria-label="Jump to an event"></ul>
-<figcaption>The second film: 1 min 19 s, all ten events, with sound. Compressed to 1280 x 536 and 17 MB; the original is 1920 x 804 and 111 MB.</figcaption></figure>
+<figcaption>The second film, corrected version: 1 min 19 s, all ten events, with sound. Compressed to 1280 x 536 and 17 MB; the original is 1920 x 804 and 111 MB.</figcaption></figure>
 <div class="box"><p><b>The short answer.</b> The model did not get better at anatomy. The method changed. The first film invented most of its movement and used the user's eyes as its main check. The second started from recordings of real athletes, used a jointed body from the start, and ran an automatic check that caught many faults before the user saw a picture.</p>
-<p><b>The catch.</b> "No corrections needed" is not the same as "correct". A test run after delivery found arms passing through bodies in 28 of the 29 movements. <a href="#catch">Section 5</a> shows them.</p></div>
+<p><b>The catch.</b> "No corrections needed" is not the same as "correct". A test run after delivery found arms passing through bodies in 28 of the 29 movements. <a href="#catch">Section 5</a> shows them. The film above is the repaired version; <a href="#repair">section 6</a> explains the causes and the repair.</p></div>
 <p><b>Date:</b> December 2026. <b>From request to finished film:</b> 5 h 48 min, against 59 h 16 min for the first film. <b>Money spent:</b> $0.<br><b>The whole brief:</b></p>
 <blockquote><p>"Watch @the_last_chance_small.mp4<br>the goal is to produce a realistic decathlon animation.<br>the basic laws of physics and anatomy must be obeyed"</p></blockquote>
 <p>Until delivery the user wrote four more messages. Three asked about progress and one asked for a preview.</p>
@@ -92,31 +92,57 @@ code{background:var(--card);padding:.1em .35em;border-radius:4px;font-size:.88em
 <p>After delivery the user asked why the anatomy had been right the first time. Answering honestly needed a test that <code>check.py</code> did not have: does the skin of one body part pass through another? The first film's journey says that this very gap was found there too, by reviewers.</p>
 <p>The test looked at every movement at 24 pictures a second, including moments that the film does not show. As a control, a hand was first planted inside the trunk; the test found it in all 15 movements where that result was recorded.</p>
 <div class="t"><table><tr><th>Overlap deeper than</th><th>Movements, of 29</th></tr><tr><td>12 mm (about what the first film was corrected to)</td><td>28</td></tr><tr><td>30 mm</td><td>22</td></tr><tr><td>50 mm</td><td>14</td></tr></table></div>
-<figure><img src="img/faults.jpg" loading="lazy" width="1720" height="1210" alt="Three faults: a discus thrower's forearm through the trunk, a vaulter's forearm through the head, a runner's wrist in the waist"><figcaption>Top: the film. Bottom: the same moment with every body part in its own colour (left forearm red, right forearm blue).</figcaption></figure>
-<p>The discus fault is plain once you know where to look: at <button class="s" data-t="45.3">45.7 s</button> the right arm ends at the shoulder and comes out of the ribs. The delivery report had said "All 29 movements pass" and "no body fault" had been noted on the picture sheets.</p>
+<figure><img src="img/faults.jpg" loading="lazy" width="1720" height="1210" alt="Three faults: a discus thrower's forearm through the trunk, a vaulter's forearm through the head, a runner's wrist in the waist"><figcaption>Top: the film as delivered. Bottom: the same moment with every body part in its own colour (left forearm red, right forearm blue).</figcaption></figure>
+<p>The discus fault is plain once you know where to look: at 45.7 s of the delivered film the right arm ends at the shoulder and comes out of the ribs. The delivery report had said "All 29 movements pass" and "no body fault" had been noted on the picture sheets.</p>
 <p>So which film is more correct? Neither wins on everything.</p>
 <ul><li><b>The second is stronger on whole-body movement</b>, because most of it is real: stride, timing, push-off, throwing sequence. It reached that without help.</li>
-<li><b>The first is stronger on contact between body parts.</b> Its journey reports overlaps corrected to about 12 mm, after blind reviews and 47 faults planted on purpose. The second had no such review.</li></ul>
+<li><b>The first is stronger on contact between body parts.</b> Its journey reports overlaps corrected to about 12 mm, after blind reviews and 47 faults planted on purpose. The second had no such review at delivery.</li></ul>
 <div class="box rule"><p><b>Rule:</b> "it passes" means "it passes what I thought of testing". The user's eyes had been testing the rest.</p></div>
 
-<h2 id="limits">6. Verified, and not verified</h2>
-<p><b>Measured on all 29 movements:</b> gravity in flight within 0.16 m/s² of 9.81; planted feet slide 14 mm at most; no knee bends backwards; spin in flight drifts 9 percent at most; no joint changes its speed by more than 8 m/s from one frame to the next, except the javelin wrist, which is exempt.</p>
+<h2 id="repair">6. The repair: five causes, not 28 faults</h2>
+<p>The user then asked: "fix the arm faults and publish the corrected film". The first film had shown what not to do: repair pictures one at a time. So each fault was first traced to its cause. Twenty-eight faulty movements came down to five causes.</p>
+<figure><img src="img/arms_bodies.jpg" loading="lazy" width="1704" height="888" alt="Discus, pole vault, 100 metres and 1500 metres, each before and after. Before, the blue right forearm is inside the trunk, the head or the thigh. After, it is outside."><figcaption>The same moments before and after. Right arm blue, left arm red. In the vault the whole shoulder moved, not only the forearm.</figcaption></figure>
+<div class="t"><table><tr><th>Cause</th><th>What it did</th><th>Repair</th></tr>
+<tr><td><b>1. One reversed sign in the collarbone</b></td><td>When an arm went up, the shoulder went 4 to 7 cm <i>down</i>. In the vault the arm was then too short to reach the pole and passed through the head, 74 mm deep.</td><td>Reverse the sign in <code>Body.clav</code>, <code>motion.py</code>. This alone took the vault's head overlap from 74 to 12 mm.</td></tr>
+<tr><td><b>2. The shoulder did not follow an arm across the chest</b></td><td>In the discus the elbow was 0.076 m from the middle of the trunk. In the recording it was 0.196 m.</td><td>The collarbone now swings forward by up to 30 degrees more. With cause 1, the discus overlap fell from 112 to 59 mm.</td></tr>
+<tr><td><b>3. The join of the running loops</b></td><td>A recorded stride does not end exactly where it began. The difference was spread over the whole stride and moved the arms by up to about 17 cm. The green sprinter's hand came out of the opposite side of the body.</td><td>The difference now fades over at most 12 pictures next to the join, and uses real recorded pictures there. 101 mm became 0.</td></tr>
+<tr><td><b>4. Another person's body</b></td><td>The recorded athletes have other shoulders and other arm lengths. The same joint angles on a new body put thumbs into thighs and fingers into waists, 30 to 85 mm deep.</td><td>New code, <code>untangle</code> in <code>skin.py</code>. It turns the upper arm and bends the elbow by a small amount, only where the skin overlaps. The largest turn was 30 degrees (a sprint start), 24 in the other events, and 44 for the vaulter's free arm after it lets go of the pole.</td></tr>
+<tr><td><b>5. A rounding error in the drawing code</b></td><td>Wrists were drawn up to 15 mm from the computed place.</td><td>A more exact formula in <code>mat2quat</code>, <code>scene.py</code>. The largest difference at any joint is now 9 mm.</td></tr></table></div>
+<p>After each arm correction the physics solver ran again, because a moved arm also moves the centre of mass.</p>
+<figure><img src="img/arms_film.jpg" loading="lazy" width="1704" height="460" alt="Left: the discus thrower before and after. Right: the pole vaulter before and after."><figcaption>From the film, before and after. Left: the discus after release; the right arm used to end at the shoulder. Right: the vault take-off; the arm used to end in the head.</figcaption></figure>
+<h3>A test that looks twice as often</h3>
+<p>The overlap test is now a program of its own, <code>overlap.py</code>. It looks at Blender's own skin, not at the simplified copy that the repair uses, so the repair does not mark its own work. It started with the 60 stored positions per second. That was too few: a hand in the high jump went 21 mm into a thigh and out again <i>between</i> two of them. The test now looks 120 times a second. Before every movement it must find a hand that was placed inside the trunk on purpose.</p>
+<div class="t"><table><tr><th>Overlap deeper than</th><th>Movements before, of 29</th><th>After</th></tr><tr><td>12 mm</td><td>28</td><td>0</td></tr><tr><td>30 mm</td><td>23</td><td>0</td></tr><tr><td>50 mm</td><td>16</td><td>0</td></tr><tr><td>Worst</td><td>112 mm (discus)</td><td>8 mm (vault)</td></tr></table></div>
+<p>These numbers differ a little from section 5, because that first test looked at only 24 pictures a second.</p>
+<h3>What went wrong during the repair</h3>
+<ol><li><b>The vault collapsed.</b> With correct shoulders the old pole settings gave a bar of 2.82 m instead of 4.72 m. The pole had been tuned around the wrong shoulder. Some new searches stopped at 3.31 to 3.61 m. The final setting clears 5.00 m.</li>
+<li><b>The hurdlers got worse before they got better.</b> Correcting arms after the spin correction made the spin drift by up to 24 percent, and two hurdlers touched the bar. Changing the order of the steps solved it: arms, physics, spin, then a last small arm correction.</li>
+<li><b>The vaulter's forearms could not pass each other.</b> While both hands hold the pole and the body turns, the two forearms have to cross. About 25 variants still overlapped by 13 to 73 mm or failed the jump test. In the film the lower hand now lets go early, between 1.0 and 0.6 s before the top hand.</li>
+<li><b>That search exposed another old fault.</b> In the delivered film the lower hand was up to 14 cm away from the pole that it seemed to hold. It now stays within about 1 cm until it lets go.</li>
+<li><b>Two renders at once were slower than one.</b> Together they filled the graphics memory, and a picture took about 16 s instead of 3.5 s. One was stopped and run afterwards.</li>
+<li><b>The computer ran short of memory.</b> The render was stopped from outside after 358 of 1,929 pictures. Finished pictures are kept, so it continued from there later.</li>
+<li><b>The camera lost the javelin.</b> The repair changed the release a little, so the javelin now flies 0.11 s longer. The camera still stopped at a fixed time and showed an empty stand for the last second. No test looks at the camera. It was found by looking at the finished film. The camera now takes the time from the flight, and 27 pictures were rendered again.</li></ol>
+<div class="box rule"><p><b>Rule:</b> when many pictures are wrong, look for the few lines that make them. One minus sign had caused the vaulter's worst fault.</p></div>
+
+<h2 id="limits">7. Verified, and not verified</h2>
+<p><b>Measured on all 29 movements of the corrected film:</b> no forearm, hand, shin or foot goes more than 8 mm into another part of the same body (limit 12 mm); gravity in flight within 0.12 m/s² of 9.81; planted feet slide 13 mm at most; no knee bends backwards; spin in flight drifts 7 percent at most; no joint changes its speed by more than 8.4 m/s from one frame to the next, except the javelin wrist, which is exempt.</p>
 <p><b>Known limits:</b></p>
-<ul><li>The arm overlaps in section 5 are <b>not fixed</b> in the film on this page.</li>
-<li>The vaulter gains about 1.8 m of height from muscle work. That is probably more than a real athlete can add.</li>
+<ul><li>The overlap test does not cover the upper arm against the trunk, the equipment, or one athlete against another.</li>
+<li>The vaulter's lower hand lets go of the pole early. Real vaulters hold on longer. This is a repair by avoidance.</li>
+<li>The vaulter gains about 1.9 m of height from muscle work. That is probably more than a real athlete can add.</li>
 <li>Recorded releases are played faster to reach decathlon distances: shot 1.7 times, discus 1.35, javelin 1.6. Hurdle flight is slowed to 0.88.</li>
 <li>The discus flies without air drag or lift. The javelin has a constant lift.</li>
 <li>Faces do not move, clothes are not simulated and spectators are simple figures.</li>
 <li>The sound is computed. Its level was measured, but the model cannot listen to it.</li>
 <li>No independent reviewer has judged this film, and no movement was compared with photos of elite athletes.</li></ul>
 
-<h2 id="next">7. How to need less steering</h2>
+<h2 id="next">8. How to need less steering</h2>
 <p>Four lines for the first prompt of a project like this. The second film followed the first two, and half of the third.</p>
 <ol><li>Use recorded human motion wherever it exists, and list every movement you invent.</li>
 <li>Use a complete human skeleton. Do not merge its bones.</li>
 <li>Before animating, write checks for joint limits, foot slide, gravity, sudden jumps <i>and body parts that pass through each other</i>. Plant a fault to prove that each check can see.</li>
 <li>Show close views of hands, shoulders and feet for every event before the final render.</li></ol>
-<p><b>Where things stand.</b> The film is published as delivered, with its faults named. The next step is the overlap test inside <code>check.py</code>, then the arms and the discus shoulder, then a new render of about 55 minutes. The code of the second film is not in this repository yet.</p>
+<p><b>Where things stand.</b> The corrected film is on this page, and the version with the faults is replaced. The code is in <a href="https://github.com/az9713/opus-5.6-decathlon-animation/tree/main/code/decathlon"><code>code/decathlon</code></a>, with both checks. Open: a vault in which both hands stay on the pole through the turn, and a review by somebody who has not seen the measurements.</p>
 
 <h2 id="credits">Credits and licence</h2>
 <p>Running, hurdling and throwing motion: AthleticsPose by T. Suzuki, R. Tanaka, C. Yeung and K. Fujii (2025), <a href="https://github.com/SZucchini/AthleticsPose">github.com/SZucchini/AthleticsPose</a>, <a href="https://arxiv.org/abs/2507.12905">arXiv 2507.12905</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Changes: fitted to other bodies, retimed, smoothed and corrected by a physics solver. Human models: MakeHuman (CC0). The film is shared under the same licence, for non-commercial use. All faces are invented.</p>

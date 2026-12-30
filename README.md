@@ -16,7 +16,7 @@ The file itself: [`docs/film.mp4`](docs/film.mp4) (1280 x 536, 24 pictures per s
 
 [![Play the second film](docs/decathlon/poster.jpg)](https://az9713.github.io/opus-5.6-decathlon-animation/docs/decathlon/development-journey.html)
 
-Opus 5.6 made a second decathlon film from one short request, with no anatomy corrections from the user. **[Watch it and read why the two are so different](https://az9713.github.io/opus-5.6-decathlon-animation/docs/decathlon/development-journey.html)**, including the faults that nobody had pointed at. The file: [`docs/decathlon/decathlon.mp4`](docs/decathlon/decathlon.mp4) (1280 x 536, 1 min 19 s, 17 MB). Its code is not in this repository.
+Opus 5.6 made a second decathlon film from one short request, with no anatomy corrections from the user before delivery. **[Watch it and read why the two are so different](https://az9713.github.io/opus-5.6-decathlon-animation/docs/decathlon/development-journey.html)**, including the arm faults that nobody had pointed at, their five causes and the repair. The file: [`docs/decathlon/decathlon.mp4`](docs/decathlon/decathlon.mp4) (1280 x 536, 1 min 19 s, 17 MB). Its code: [`code/decathlon/`](code/decathlon/).
 
 ## Read how it was made
 
@@ -41,6 +41,7 @@ Opus 5.6 made a second decathlon film from one short request, with no anatomy co
 | `code/sound_film.py`, `titles.py`, `finish.sh` | Soundtrack, titles, the finished file |
 | `code/mocap.npz`, `arms.json`, `elbows/`, `push/` | Measured and solved motion data |
 | `code/cpp/`, `code/colab/` | The first 100 m test: a renderer written in C++ and CUDA. The CUDA version compiles but has never run on a graphics card |
+| `code/decathlon/` | All code of the second film, with its own [README](code/decathlon/README.md) |
 | `code/checks/` | About 180 small measuring and editing scripts, as they were used. A lab notebook, not a tool |
 | `code/old_body/` | The version with the simpler body, kept for comparison |
 
